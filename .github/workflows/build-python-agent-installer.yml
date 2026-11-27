@@ -63,9 +63,13 @@ jobs:
           $installer = Resolve-Path "installer\OMNI-Agent-Setup-1.0.1.exe"
           $process = Start-Process -FilePath $installer.Path -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/TASKS=desktopicon' -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw "Installer exited with code $($process.ExitCode)" }
+          $programs = [Environment]::GetFolderPath('Programs')
+          $startMenuDirectory = Join-Path $programs 'OMNI AGENT'
+          $commandShortcut = @(Get-ChildItem -LiteralPath $startMenuDirectory -Filter '*.lnk' | Where-Object { $_.Name -ne 'Uninstall OMNI AGENT.lnk' })
+          if ($commandShortcut.Count -ne 1) { throw "Expected one command shortcut in $startMenuDirectory, found $($commandShortcut.Count)" }
           $shortcutPaths = @(
             (Join-Path ([Environment]::GetFolderPath('Desktop')) 'OMNI AGENT.lnk'),
-            (Join-Path ([Environment]::GetFolderPath('Programs')) 'OMNI AGENT\OMNI AGENT 命令行.lnk')
+            $commandShortcut[0].FullName
           )
           $shell = New-Object -ComObject WScript.Shell
           $expected = Join-Path $env:WINDIR 'System32\cmd.exe'
