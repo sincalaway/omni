@@ -10,6 +10,11 @@ export const DESKTOP_STABLE_TAG_SHELL_PATTERN =
 export const DESKTOP_STABLE_TAG = new RegExp(DESKTOP_STABLE_TAG_SHELL_PATTERN)
 export const DESKTOP_RC_TAG = new RegExp(`^v${VERSION}-rc\\.${NUMBER}(?:\\.[0-9A-Za-z]+)?$`)
 export const MOBILE_TAG = new RegExp(`^mobile(?:-android)?-v${VERSION}$`)
+export const OMNI_AGENT_TAG = new RegExp(`^omni-agent-v${VERSION}$`)
+
+export function isAgentInstallerTag(tag) {
+  return OMNI_AGENT_TAG.test(tag)
+}
 
 /** The agent state rules bundle, one release per rules engine and channel, updated in place. */
 const AGENT_STATE_RULES_TAG = /^agent-state-rules-engine-[1-9][0-9]*-(?:next|stable)$/

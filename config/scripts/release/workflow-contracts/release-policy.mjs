@@ -4,6 +4,7 @@ import {
   DESKTOP_RC_TAG as RC_TAG,
   DESKTOP_STABLE_TAG as STABLE_TAG,
   MOBILE_TAG,
+  isAgentInstallerTag,
   isAgentStateRulesTag
 } from '../versioning/release-tag-patterns.mjs'
 
@@ -61,7 +62,7 @@ export async function isCutByReleasePipeline(github, { owner, repo }, tag) {
 
 async function isAuthorizedRelease(github, repoRef, release) {
   const tag = release.tag_name
-  if (!STABLE_TAG.test(tag) && !isPrereleaseTag(tag)) {
+  if (!STABLE_TAG.test(tag) && !isPrereleaseTag(tag) && !isAgentInstallerTag(tag)) {
     return false
   }
   return release.author?.login === BOT_LOGIN || isCutByReleasePipeline(github, repoRef, tag)
