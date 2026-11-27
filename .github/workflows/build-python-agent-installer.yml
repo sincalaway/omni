@@ -73,10 +73,17 @@ jobs:
           )
           $shell = New-Object -ComObject WScript.Shell
           $expected = Join-Path $env:WINDIR 'System32\cmd.exe'
-          foreach ($path in $shortcutPaths) {
+          for ($i = 0; $i -lt $shortcutPaths.Count; $i++) {
+            $path = $shortcutPaths[$i]
             if (-not (Test-Path $path)) { throw "Missing shortcut: $path" }
-            $shortcut = $shell.CreateShortcut($path)
-            $target = [string]$shortcut.TargetPath
+            $temporaryShortcut = Join-Path $env:TEMP "omni-shortcut-$i.lnk"
+            Copy-Item -LiteralPath $path -Destination $temporaryShortcut -Force
+            try {
+              $shortcut = $shell.CreateShortcut($temporaryShortcut)
+              $target = [string]$shortcut.TargetPath
+            } finally {
+              Remove-Item -LiteralPath $temporaryShortcut -Force
+            }
             Write-Host "Shortcut target for ${path}: $target"
             if ([string]::IsNullOrWhiteSpace($target)) { throw "Empty shortcut target: $path" }
             if ($target -ine $expected) { throw "Unexpected shortcut target for ${path}: $target" }
