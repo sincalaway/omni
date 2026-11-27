@@ -1,0 +1,2 @@
+qoder-agent-sdk==1.0.17
+python-dotenv==1.2.4

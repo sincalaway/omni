@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Разрешите Omni использовать камеру для сканирования QR-кодов.",
+    "NSLocalNetworkUsageDescription": "Omni подключается к настольному приложению в вашей локальной сети.",
+    "NSMicrophoneUsageDescription": "Разрешите Omni использовать микрофон для голосовой диктовки. Речь распознаётся на этом телефоне или на связанном компьютере.",
+    "NSPhotoLibraryAddUsageDescription": "Разрешите Omni сохранять изображения из ваших сессий в Фото.",
+    "NSPhotoLibraryUsageDescription": "Разрешите Omni прикреплять фотографии из медиатеки к сессии терминала на связанном компьютере."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "omni-agent-plugins",
+  "owner": { "name": "Omni" },
+  "description": "Repository-local plugins for coding agents working in Omni",
+  "plugins": [
+    {
+      "name": "omni-typescript",
+      "source": "./omni-typescript",
+      "description": "TypeScript 7 diagnostics and code navigation from the repo's own compiler"
+    }
+  ]
+}

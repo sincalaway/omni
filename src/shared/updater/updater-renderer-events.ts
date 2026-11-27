@@ -1,0 +1,5 @@
+export const OMNI_UPDATER_QUIT_AND_INSTALL_STARTED_EVENT = 'omni:updater-quit-and-install-started'
+export const OMNI_UPDATER_QUIT_AND_INSTALL_ABORTED_EVENT = 'omni:updater-quit-and-install-aborted'
+export const OMNI_AUTOMATIC_UPDATE_PREPARE_EVENT = 'omni:automatic-update-prepare'
+export const OMNI_APP_RESTART_STARTED_EVENT = 'omni:app-restart-started'
+export const OMNI_APP_RESTART_ABORTED_EVENT = 'omni:app-restart-aborted'

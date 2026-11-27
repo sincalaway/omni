@@ -1,0 +1,9 @@
+{
+  "platforms": ["ios", "android"],
+  "ios": {
+    "modules": ["OmniGzipUtf8CodecModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.omnigziputf8codec.OmniGzipUtf8CodecModule"]
+  }
+}

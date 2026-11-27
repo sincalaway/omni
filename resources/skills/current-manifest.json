@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 3,
+  "skills": [
+    {
+      "name": "jira-tickets",
+      "sourcePath": "skills/jira-tickets",
+      "packageDigest": "cdc5c4e19a76f170175a2b16f603dda0df7f289b9a28b267374dd19fee298199",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3031,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "b764b6ceb0fdf31ae0304491af591572f04a145b92a961e30ed60a465c52e98c",
+          "textNormalizedSha256": "b764b6ceb0fdf31ae0304491af591572f04a145b92a961e30ed60a465c52e98c",
+          "identitySha256": "b764b6ceb0fdf31ae0304491af591572f04a145b92a961e30ed60a465c52e98c"
+        }
+      ]
+    },
+    {
+      "name": "linear-tickets",
+      "sourcePath": "skills/linear-tickets",
+      "packageDigest": "6d774f92ec49be49629e61290fb03e34626381d34627ffa41e71dede700fc1e9",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3133,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "d68b13b3575bba89bc236c018636714e4be76165e105ee0040383e60a026d75f",
+          "textNormalizedSha256": "d68b13b3575bba89bc236c018636714e4be76165e105ee0040383e60a026d75f",
+          "identitySha256": "d68b13b3575bba89bc236c018636714e4be76165e105ee0040383e60a026d75f"
+        }
+      ]
+    },
+    {
+      "name": "omni-cli",
+      "sourcePath": "skills/omni-cli",
+      "packageDigest": "3e862a6946a6aee1aa0e310bc912221adc9ce3ce8501fa324d2fd1c78690d763",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3531,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "c910d3dddf6fedf0a80f51510bfb4ffd73bae07c219b14c55c0258b55c806f3b",
+          "textNormalizedSha256": "c910d3dddf6fedf0a80f51510bfb4ffd73bae07c219b14c55c0258b55c806f3b",
+          "identitySha256": "c910d3dddf6fedf0a80f51510bfb4ffd73bae07c219b14c55c0258b55c806f3b"
+        }
+      ]
+    },
+    {
+      "name": "omni-computer-use",
+      "sourcePath": "skills/omni-computer-use",
+      "packageDigest": "f4b66d876889c408db2fef7e552c1612ff2ab1319439e450b6069e17427fb08b",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3229,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "9f196f2dd9869c4c8dab20a4ef64cb61bb2f24ba391ad15b2a0867a7831d7f94",
+          "textNormalizedSha256": "9f196f2dd9869c4c8dab20a4ef64cb61bb2f24ba391ad15b2a0867a7831d7f94",
+          "identitySha256": "9f196f2dd9869c4c8dab20a4ef64cb61bb2f24ba391ad15b2a0867a7831d7f94"
+        }
+      ]
+    },
+    {
+      "name": "omni-emulator",
+      "sourcePath": "skills/omni-emulator",
+      "packageDigest": "b2ebe8e36d2c82bb723aab359281d6939b385bdd6fdb66ef860f9d7a2d492458",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3239,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "1fdc8030568811db26ecbc0479332afc47b04a872c89a23369d7735cf6a584e4",
+          "textNormalizedSha256": "1fdc8030568811db26ecbc0479332afc47b04a872c89a23369d7735cf6a584e4",
+          "identitySha256": "1fdc8030568811db26ecbc0479332afc47b04a872c89a23369d7735cf6a584e4"
+        }
+      ]
+    },
+    {
+      "name": "omni-emulator-android",
+      "sourcePath": "skills/omni-emulator-android",
+      "packageDigest": "8548cda47121b73e5c2220b5def2aa53a00fd9f4b9b5c5cad657b0b7391bd9e3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3136,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "0f62597bee735f8d3887d3fefc76d3adbc724f23c58a690fa5ee063ff3772a43",
+          "textNormalizedSha256": "0f62597bee735f8d3887d3fefc76d3adbc724f23c58a690fa5ee063ff3772a43",
+          "identitySha256": "0f62597bee735f8d3887d3fefc76d3adbc724f23c58a690fa5ee063ff3772a43"
+        }
+      ]
+    },
+    {
+      "name": "omni-jira",
+      "sourcePath": "skills/omni-jira",
+      "packageDigest": "eb2fbf28048ba9d5f65fc69c263edba5158255c1bcfd7e247b9d0f203811b609",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 2982,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "c0a4b51d4acb22339e74dc0516ee11a7f3367be9cbcb135b39befe712a2563aa",
+          "textNormalizedSha256": "c0a4b51d4acb22339e74dc0516ee11a7f3367be9cbcb135b39befe712a2563aa",
+          "identitySha256": "c0a4b51d4acb22339e74dc0516ee11a7f3367be9cbcb135b39befe712a2563aa"
+        }
+      ]
+    },
+    {
+      "name": "omni-linear",
+      "sourcePath": "skills/omni-linear",
+      "packageDigest": "502c5e124c78d0cab707f93af439979680822d3a3ccce84818097049e10444ed",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 2990,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "f0741ab57287ec51414f73cf8f7de0a0a5ad3e7c05a098f2b4753e453471986d",
+          "textNormalizedSha256": "f0741ab57287ec51414f73cf8f7de0a0a5ad3e7c05a098f2b4753e453471986d",
+          "identitySha256": "f0741ab57287ec51414f73cf8f7de0a0a5ad3e7c05a098f2b4753e453471986d"
+        }
+      ]
+    },
+    {
+      "name": "omni-per-workspace-env",
+      "sourcePath": "skills/omni-per-workspace-env",
+      "packageDigest": "a98718c94f6be5983f54d8a0d6ef0fb9a0c5c995f61ce47fdc364155e414f8d2",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3159,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "5d71fc7228d1c7fc2ad86be06b2f1c0fe7b47655fdf4b482e691f09a53512286",
+          "textNormalizedSha256": "5d71fc7228d1c7fc2ad86be06b2f1c0fe7b47655fdf4b482e691f09a53512286",
+          "identitySha256": "5d71fc7228d1c7fc2ad86be06b2f1c0fe7b47655fdf4b482e691f09a53512286"
+        }
+      ]
+    },
+    {
+      "name": "omni-plugin-authoring",
+      "sourcePath": "skills/omni-plugin-authoring",
+      "packageDigest": "183636db359cb006250818d2f98742702bc119c429a94f99c7cc162ec6e4ec29",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3222,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "f52e4c6fd9e2c60d2ea06cde62b9e8572c401ebd267ec742bbccfce843ae5294",
+          "textNormalizedSha256": "f52e4c6fd9e2c60d2ea06cde62b9e8572c401ebd267ec742bbccfce843ae5294",
+          "identitySha256": "f52e4c6fd9e2c60d2ea06cde62b9e8572c401ebd267ec742bbccfce843ae5294"
+        }
+      ]
+    },
+    {
+      "name": "orchestration",
+      "sourcePath": "skills/orchestration",
+      "packageDigest": "7f0cb7592b8988437a2139e4261b533230446172bcea4de485d532ea5653dcfb",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 4319,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "b9acd3b40ddeca93ffe7e00c4a520e1a3a4da2446a7e36f8e263446c8fca8382",
+          "textNormalizedSha256": "b9acd3b40ddeca93ffe7e00c4a520e1a3a4da2446a7e36f8e263446c8fca8382",
+          "identitySha256": "b9acd3b40ddeca93ffe7e00c4a520e1a3a4da2446a7e36f8e263446c8fca8382"
+        }
+      ]
+    }
+  ]
+}

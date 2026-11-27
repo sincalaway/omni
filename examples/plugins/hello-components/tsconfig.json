@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "jsxImportSource": "omni",
+    "lib": ["ES2022", "DOM"],
+    "skipLibCheck": false
+  },
+  "files": [
+    "../../../resources/plugins/declarative/omni.d.ts",
+    "../../../resources/plugins/declarative/omni-components.d.ts",
+    "../../../resources/plugins/declarative/omni-components-layout.d.ts",
+    "../../../resources/plugins/declarative/omni-components-data.d.ts",
+    "src/panel.tsx"
+  ]
+}

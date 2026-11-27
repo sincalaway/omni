@@ -1,0 +1,211 @@
+import type { RegisterSshRequest } from '../../ssh/application/ssh-application-requests'
+import type {
+  SshConfigHostListArgs,
+  SshRepoReadoption,
+  SshTarget,
+  SshTargetAddResult,
+  SshTargetCreateInput,
+  SshTargetUpdateInput
+} from '../../../shared/remote-runtime/ssh/ssh-types'
+import {
+  listUserSshConfigHostSummaries,
+  resolveUserSshConfigHost
+} from '../../ssh/config/ssh-config-host-picker'
+import { getManagedOmnidFenceEnvironmentId } from '../../../shared/remote-runtime/ssh/managed-omnid-ssh-owner'
+import { closeOmnidManagedTunnel } from '../../managed-server/lifecycle/omnid-managed-tunnel'
+import { rotateSshProviderAuthority } from '../../ssh/connection/authority/ssh-provider-authority'
+import {
+  getSshTargetRegistryStore,
+  setSshTargetMutations
+} from '../../ssh/targets/ssh-target-registry'
+import {
+  allowsDirectSshRelay,
+  isManagedOmnidSshTarget,
+  isRuntimeOwnedSshTarget
+} from '../../ssh/targets/ssh-target-runtime-ownership'
+import { connectionManager } from './ssh-ipc-context'
+import { sshDesktopHost } from '../../ssh/application/ssh-desktop-host'
+import { runTargetLifecycle } from './ssh-target-lifecycle-queue'
+import { fingerprintRuntimeSshTarget } from '../../ssh/runtime-access/runtime-ssh-target-fingerprint'
+import { removeRegisteredSshTarget } from './ssh-session-teardown'
+import {
+  requestDesktopBrowserBridgeReconcile,
+  setDesktopBrowserBridgeHostStopped
+} from '../browser/desktop-browser-bridge-reconcile'
+import { isRemoteCliControlAllowed } from '../../../shared/remote-runtime/ssh/ssh-remote-cli-control'
+
+// Add/import can re-adopt orphaned workspaces; report them so the renderer refreshes repo ownership.
+function takeRepoReadoptions(): SshRepoReadoption[] {
+  const store = getSshTargetRegistryStore()
+  if (!store) {
+    return []
+  }
+  const repoReadoptions = store.lastRepoReadoptions
+  store.lastRepoReadoptions = []
+  return publishRepoReadoptions(repoReadoptions)
+}
+
+function publishRepoReadoptions(repoReadoptions: SshRepoReadoption[]): SshRepoReadoption[] {
+  if (repoReadoptions.length === 0) {
+    return []
+  }
+  for (const targetId of new Set(
+    repoReadoptions.flatMap(({ oldTargetId, newTargetId }) => [oldTargetId, newTargetId])
+  )) {
+    rotateSshProviderAuthority(targetId)
+  }
+  // Paired clients refetch repositories only on this event.
+  sshDesktopHost().reposChanged()
+  return repoReadoptions
+}
+
+// Generation, provisioning, fences and runtime ladder cache are main-owned; strip renderer claims.
+function omitRendererSshTargetGeneration<
+  T extends {
+    generation?: unknown
+    omnidProvisioning?: unknown
+    omnidFence?: unknown
+    managedServerUnavailable?: unknown
+    managedServerMoveOffered?: unknown
+    managedServerLeaveBehind?: unknown
+    managedServerUpdateFailure?: unknown
+    managedServerRemoved?: unknown
+    remoteRuntimeResolution?: unknown
+  }
+>(
+  value: T
+): Omit<
+  T,
+  | 'generation'
+  | 'omnidProvisioning'
+  | 'omnidFence'
+  | 'managedServerUnavailable'
+  | 'managedServerMoveOffered'
+  | 'managedServerLeaveBehind'
+  | 'managedServerUpdateFailure'
+  | 'managedServerRemoved'
+  | 'remoteRuntimeResolution'
+> {
+  const {
+    generation: _generation,
+    omnidProvisioning: _omnidProvisioning,
+    omnidFence: _omnidFence,
+    managedServerUnavailable: _managedServerUnavailable,
+    managedServerMoveOffered: _managedServerMoveOffered,
+    managedServerLeaveBehind: _managedServerLeaveBehind,
+    managedServerUpdateFailure: _managedServerUpdateFailure,
+    managedServerRemoved: _managedServerRemoved,
+    remoteRuntimeResolution: _remoteRuntimeResolution,
+    ...rest
+  } = value
+  return rest
+}
+
+function assertNotRuntimeOwned(targetId: string, action: string): void {
+  const target = getSshTargetRegistryStore()!.getTarget(targetId)
+  if (target && isRuntimeOwnedSshTarget(target)) {
+    throw new Error(`Managed runtime SSH targets cannot be ${action} from SSH settings.`)
+  }
+}
+
+/** Removing a managed host would strand its server; Stop proves the exit, Forget skips a dead host. */
+export function assertNotManagedServerHost(targetId: string): void {
+  const target = getSshTargetRegistryStore()!.getTarget(targetId)
+  if (target && isManagedOmnidSshTarget(target)) {
+    throw new Error(
+      'Omni runs on this host. Use Stop… under Settings › Omni on your SSH hosts to stop it and remove it from the host first, or Forget… there if the host is gone.'
+    )
+  }
+}
+
+function addSshTarget(input: SshTargetCreateInput): SshTargetAddResult {
+  const target = getSshTargetRegistryStore()!.addTarget(omitRendererSshTargetGeneration(input))
+  const repoReadoptions = takeRepoReadoptions()
+  return { target, repoReadoptions }
+}
+
+function updateSshTarget(id: string, updates: SshTargetUpdateInput): SshTarget | null {
+  assertNotRuntimeOwned(id, 'edited')
+  const before = getSshTargetRegistryStore()!.getTarget(id)
+  // The fence and generation are stripped, so a managed host keeps its server binding.
+  const updated = getSshTargetRegistryStore()!.updateTarget(
+    id,
+    omitRendererSshTargetGeneration(updates)
+  )
+  // Revoke desktop-browser control immediately when permission is disabled.
+  requestDesktopBrowserBridgeReconcile()
+  if (isRemoteCliControlAllowed(updated)) {
+    setDesktopBrowserBridgeHostStopped(id, false)
+  }
+  const environmentId = getManagedOmnidFenceEnvironmentId(updated ?? undefined)
+  if (environmentId && updated) {
+    // Edited managed hosts need fresh tunnels and transports; unserved hosts have no managed route to redial.
+    const redial =
+      !allowsDirectSshRelay(updated) &&
+      (!before || fingerprintRuntimeSshTarget(before) !== fingerprintRuntimeSshTarget(updated))
+    void runTargetLifecycle(id, async () => {
+      await closeOmnidManagedTunnel(environmentId)
+      if (redial) {
+        await connectionManager?.disconnect(id)
+      }
+    }).catch(() => undefined)
+  }
+  return updated
+}
+
+async function removeSshTarget(id: string): Promise<void> {
+  assertNotRuntimeOwned(id, 'removed')
+  assertNotManagedServerHost(id)
+  await removeRegisteredSshTarget(id)
+  requestDesktopBrowserBridgeReconcile()
+}
+
+export function registerSshTargetCrudHandlers(handle: RegisterSshRequest): void {
+  // Apply identical mutation rules to paired RPC and local Settings.
+  setSshTargetMutations({ add: addSshTarget, update: updateSshTarget, remove: removeSshTarget })
+
+  handle('ssh:listTargets', () => {
+    return getSshTargetRegistryStore()!.listTargets()
+  })
+
+  handle('ssh:listRemovedTargetLabels', () => {
+    return getSshTargetRegistryStore()!.listRemovedTargetLabels()
+  })
+
+  handle('ssh:addTarget', (args: { target: SshTargetCreateInput }) => addSshTarget(args.target))
+
+  handle('ssh:updateTarget', (args: { id: string; updates: SshTargetUpdateInput }) =>
+    updateSshTarget(args.id, args.updates)
+  )
+
+  handle('ssh:removeTarget', (args: { id: string }) => removeSshTarget(args.id))
+
+  handle('ssh:importConfig', async (args?: { reAdopt?: boolean }) => {
+    const { targets, repoReadoptions } =
+      await getSshTargetRegistryStore()!.importFromSshConfig(args)
+    return { targets, repoReadoptions: publishRepoReadoptions(repoReadoptions) }
+  })
+
+  // Prefill the add-host form without importing targets; bulk sync belongs to Settings.
+  handle('ssh:listConfigHosts', (args?: SshConfigHostListArgs) => {
+    const store = getSshTargetRegistryStore()!
+    // The import's own decision, read without waiting on ssh -G; until one exists the flags are alias-only.
+    const snapshot = store.currentSshRouteSnapshot()
+    if (args?.refresh === true || !snapshot) {
+      void store.refreshSshRouteSnapshot().catch(() => {})
+    }
+    return listUserSshConfigHostSummaries(
+      store.listTargets(),
+      args?.query,
+      store.listSuppressedSshConfigAliases(),
+      {
+        refresh: args?.refresh === true,
+        routeDuplicateAliases: new Set(snapshot?.duplicateOf.keys() ?? [])
+      }
+    )
+  })
+
+  handle('ssh:resolveConfigHost', (args: { alias: string }) => {
+    return resolveUserSshConfigHost(args.alias)
+  })
+}

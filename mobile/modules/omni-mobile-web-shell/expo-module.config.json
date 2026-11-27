@@ -1,0 +1,9 @@
+{
+  "platforms": ["ios", "android"],
+  "ios": {
+    "modules": ["OmniMobileWebShellModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.omnimobilewebshell.OmniMobileWebShellModule"]
+  }
+}

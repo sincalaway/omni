@@ -1,0 +1,4 @@
+{
+  "extends": "./.omni/types/tsconfig.json",
+  "include": ["src"]
+}

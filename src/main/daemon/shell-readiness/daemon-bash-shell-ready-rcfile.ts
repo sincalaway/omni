@@ -1,0 +1,156 @@
+import { BASH_CWD_REPORT_BLOCK } from '../../pty/shell-startup/shell-cwd-report'
+import { getPosixOmpShellWrapper } from '../../pty/shell-startup/omp-shell-wrapper'
+import { OMNI_CLI_POSIX_PATH_RESTORE } from '../../../shared/shell/launch/omni-cli-shell-path'
+import { MANAGED_DATA_ACCOUNT_POSIX_RESTORE } from '../../../shared/shell/launch/agents/managed-data-account-shell'
+import { getPosixCodexShellLaunchPreflight } from '../../../shared/shell/launch/agents/codex-shell-function'
+import { getPosixClaudeShellFunction } from '../../../shared/shell/launch/agents/claude-shell-function'
+import { BASH_PROMPT_COMMAND_COMPOSITION_BLOCK } from '../../pty/shell-startup/bash-prompt-command-composition'
+import {
+  BASH_FEATURE_CHANNEL_BLOCK,
+  SHELL_STARTUP_IDENTITY_MARKER_BLOCK
+} from '../../pty/shell-startup/shell-templates'
+
+export function getDaemonBashShellReadyRcfileContent(): string {
+  return `# Omni daemon bash shell-ready wrapper
+${BASH_FEATURE_CHANNEL_BLOCK}
+${SHELL_STARTUP_IDENTITY_MARKER_BLOCK}
+# Consume the feature channel before profiles so child processes cannot inherit the selection.
+__omni_ready_marker=""
+__omni_has_feature ready && __omni_ready_marker=1
+unset _omni_shell_features
+unset -f __omni_has_feature
+# A system bashrc may already run ble.sh; it never exports this state, so exported copies are inherited.
+for __omni_ble_var in _ble_attached _ble_decode_bind_state; do
+  [[ -n "\${!__omni_ble_var+set}" ]] || continue
+  case "$(declare -p "$__omni_ble_var" 2>/dev/null)" in "declare -x"*) unset "$__omni_ble_var" ;; esac
+done
+unset __omni_ble_var
+[[ -f /etc/profile ]] && source /etc/profile
+if [[ -f "$HOME/.bash_profile" ]]; then
+  source "$HOME/.bash_profile"
+elif [[ -f "$HOME/.bash_login" ]]; then
+  source "$HOME/.bash_login"
+elif [[ -f "$HOME/.profile" ]]; then
+  source "$HOME/.profile"
+fi
+# Force bracketed paste on older readline so multiline startup prompts remain one literal paste.
+[[ $- == *i* ]] && bind 'set enable-bracketed-paste on' 2>/dev/null
+__omni_restore_agent_teams_path() {
+  [[ -n "\${OMNI_AGENT_TEAMS_SHIM_DIR:-}" ]] || return 0
+  case "$PATH" in
+    "\${OMNI_AGENT_TEAMS_SHIM_DIR}"|"\${OMNI_AGENT_TEAMS_SHIM_DIR}:"*) return 0 ;;
+  esac
+  export PATH="\${OMNI_AGENT_TEAMS_SHIM_DIR}:$PATH"
+}
+__omni_restore_agent_teams_path
+${OMNI_CLI_POSIX_PATH_RESTORE}
+# Restore the managed OpenCode config after user profiles may have replaced it.
+[[ -n "\${OMNI_OPENCODE_CONFIG_DIR:-}" ]] && export OPENCODE_CONFIG_DIR="\${OMNI_OPENCODE_CONFIG_DIR}"
+${MANAGED_DATA_ACCOUNT_POSIX_RESTORE}
+[[ -n "\${OMNI_MIMOCODE_CONFIG_DIR:-}" ]] && export MIMOCODE_CONFIG_DIR="\${OMNI_MIMOCODE_CONFIG_DIR}"
+${getPosixOmpShellWrapper()}
+# Preserve the managed CODEX_HOME after user profiles.
+[[ -n "\${OMNI_CODEX_HOME:-}" ]] && export CODEX_HOME="\${OMNI_CODEX_HOME}"
+${getPosixCodexShellLaunchPreflight() + getPosixClaudeShellFunction()}
+${BASH_CWD_REPORT_BLOCK}
+# OSC 133 C/D clears stale agent status when a CLI exits without a stop hook.
+__omni_initializing_wrapper=1
+__omni_osc133_precmd() {
+  local exit_code=$?
+  __omni_in_prompt_command=1
+  __omni_osc133_cwd_report
+  if [[ -n "\${__omni_in_command:-}" ]]; then
+    printf "\\033]133;D;%s\\007" "$exit_code"
+    unset __omni_in_command
+  fi
+  printf "\\033]133;A\\007"
+  return "$exit_code"
+}
+__omni_osc133_preexec() {
+  if [[ -n "\${__omni_prompt_status_capture_command:-}" && "$BASH_COMMAND" == "$__omni_prompt_status_capture_command" ]]; then
+    unset __omni_initial_prompt
+    __omni_in_legacy_prompt_wrapper=1
+    return 0
+  fi
+  if [[ -n "\${__omni_initializing_wrapper:-}\${__omni_in_debug_capture:-}\${__omni_initial_prompt:-}\${__omni_in_prompt_dispatch:-}\${__omni_in_legacy_prompt_wrapper:-}\${__omni_in_prompt_command:-}" ]]; then
+    [[ -z "\${__omni_initializing_wrapper:-}\${__omni_in_debug_capture:-}" ]] || return 0
+    if [[ -n "\${__omni_initial_prompt:-}" && "$BASH_COMMAND" == "__omni_osc133_precmd" ]]; then
+      unset __omni_initial_prompt; return 0
+    fi
+    if [[ -n "\${__omni_in_prompt_dispatch:-}" ]]; then
+      [[ -n "\${__omni_dispatching_user_prompt_command:-}" ]] || return 0
+      if [[ "\${FUNCNAME[1]:-}" == "__omni_run_prompt_command_array" ]]; then
+        case "$BASH_COMMAND" in
+          '(( __omni_exit_code == 0 ))'|'__omni_restore_prompt_status "$__omni_exit_code"'|'eval "$__omni_prompt_part"'|'eval "$__omni_final_prompt_command"'|__omni_dispatching_user_prompt_command=*|__omni_osc133_precmd|__omni_osc133_epilogue) return 0 ;;
+        esac
+      fi
+    elif [[ "\${FUNCNAME[1]:-}" == "__omni_run_prompt_command_array" || "$BASH_COMMAND" == "__omni_run_prompt_command_array" ]]; then
+      return 0
+    fi
+    [[ -z "\${__omni_in_legacy_prompt_wrapper:-}" || -n "\${__omni_dispatching_user_prompt_command:-}" ]] || return 0
+    if [[ -n "\${__omni_in_prompt_command:-}" && "$BASH_COMMAND" == "__omni_in_debug_capture=1" ]]; then
+      return 0
+    fi
+  fi
+  case "\${FUNCNAME[1]:-}" in
+    __omni_osc133_*|__omni_restore_prompt_status|__bp_*) return 0 ;;
+  esac
+  case "$BASH_COMMAND" in
+    __omni_osc133_precmd|__omni_osc133_epilogue) return 0 ;;
+    # The prefix is only special while bash-preexec prompt hooks run.
+    __bp_*) [[ -n "\${__omni_in_prompt_command:-}" ]] && return 0 ;;
+  esac
+  __omni_run_user_debug_trap
+  # Chain the framework trap captured before each prompt's lifecycle re-arm.
+  if [[ -n "\${__omni_chained_debug_trap:-}" ]]; then
+    eval "$__omni_chained_debug_trap" || true
+  fi
+  [[ -z "\${__omni_in_prompt_command:-}" ]] || return 0
+  # Emit C once per foreground command, excluding prompt hooks and repeated chained-trap calls.
+  [[ -z "\${__omni_in_command:-}" ]] || return 0
+  printf "\\033]133;C\\007"
+  __omni_in_command=1
+}
+# Adopt the latest user trap before reclaiming lifecycle ownership.
+__omni_osc133_epilogue() {
+  unset __omni_in_prompt_command
+  __omni_adopt_outer_debug_trap
+  trap '__omni_osc133_preexec' DEBUG
+  # Readline renders PS1 after entering raw mode; prompt hooks still run in cooked mode.
+  if [[ -n "$__omni_ready_marker" ]]; then
+    # Attached ble.sh (0.3+) discards Bash's own prompt output and owns the TTY, so print directly.
+    if [[ -n "\${_ble_attached-}" ]]; then
+      # Its first render runs this before the key decoder attaches; wait for a later prompt.
+      if [[ "\${_ble_decode_bind_state:-none}" != none ]]; then
+        printf "\\033]777;omni-shell-ready\\007"
+        __omni_ready_marker=""
+      fi
+    else
+      PS1="\${PS1-}"'\\[\\e]777;omni-shell-ready\\a\\]'
+      __omni_ready_marker=""
+    fi
+  fi
+}
+${BASH_PROMPT_COMMAND_COMPOSITION_BLOCK}
+__omni_prepend_prompt_command "__omni_osc133_precmd"
+__omni_append_prompt_command '__omni_in_debug_capture=1; __omni_prompt_had_functrace=""; if [[ -o functrace ]]; then __omni_prompt_had_functrace=1; set +T; fi; __omni_outer_debug_trap_spec="$(trap -p DEBUG)"; [[ -z "$__omni_prompt_had_functrace" ]] || set -T; unset __omni_prompt_had_functrace __omni_in_debug_capture'
+__omni_append_prompt_command "__omni_osc133_epilogue"
+__omni_had_functrace=""
+[[ -o functrace ]] && __omni_had_functrace=1
+set +T
+__omni_debug_trap_spec="$(trap -p DEBUG)"
+[[ -z "$__omni_had_functrace" ]] || set -T
+if [[ -n "$__omni_debug_trap_spec" && "$__omni_debug_trap_spec" != "trap -- '__omni_osc133_preexec' DEBUG" ]]; then
+  __omni_debug_trap_command="\${__omni_debug_trap_spec#trap -- }"
+  __omni_debug_trap_command="\${__omni_debug_trap_command% DEBUG}"
+  eval "__omni_user_debug_trap=$__omni_debug_trap_command"
+fi
+unset __omni_debug_trap_spec __omni_debug_trap_command __omni_had_functrace
+unset -f __omni_normalize_prompt_command_part __omni_normalize_prompt_command __omni_prepend_prompt_command __omni_append_prompt_command
+unset __omni_prompt_command_normalized
+# Arm DEBUG after setup so rcfile commands cannot emit a fake lifecycle before the first prompt.
+__omni_initial_prompt=1
+trap '__omni_osc133_preexec' DEBUG
+unset __omni_initializing_wrapper
+`
+}

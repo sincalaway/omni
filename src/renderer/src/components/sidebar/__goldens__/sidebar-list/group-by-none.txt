@@ -1,0 +1,630 @@
+=== sort=manual projectOrder=manual pinnedInGroups=false ===
+visible: omni::/w/feat-a omni-ssh::/w/remote-x omni::/w/feat-b api::/w/api-y lab::/w/gitlab-mr shared::/w/same shared::/w/same omni::/omni omni::/w/Zeta omni-ssh::/omni-ssh api::/api omni::/w/feat-c lab::/lab ext::/ext
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,lab::/w/gitlab-mr,omni::/w/feat-c] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni-ssh::/w/remote-x,omni::/w/feat-b,lab::/w/gitlab-mr,shared::/w/same,omni::/w/feat-c]
+ITEM rowKey=pinned:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a hostLabel="Local Linux" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:|omni::/w/feat-b depth=1 groupDepth=0 children=1 lineageKey=lineage:omni::/w/feat-b hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:|omni::/w/feat-c depth=2 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-b
+ITEM rowKey=pinned:|lab::/w/gitlab-mr depth=1 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" showProject=true placement=pinned owning=project:repo:lab parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="GPU VM" placement=pinned owning=project:repo:shared
+HEADER key=all label="All" count=11 tone="text-foreground" icon=List hostCounts={runtime:env-1:2 local:7 ssh:gpu-vm:2} hostIds={runtime:env-1:[api::/w/api-y,api::/api] local:[shared::/w/same,omni::/omni,omni::/w/Zeta,lab::/lab,ext::/ext] ssh:gpu-vm:[omni-ssh::/omni-ssh]} ids=[api::/w/api-y,shared::/w/same,omni::/omni,omni::/w/Zeta,omni-ssh::/omni-ssh,api::/api,lab::/lab,ext::/ext]
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+renderedKeys: 23
+placeholders: -
+selectionOrder: |omni::/w/feat-a |omni::/w/feat-b |omni::/w/feat-c |lab::/w/gitlab-mr ssh:gpu-vm|omni-ssh::/w/remote-x ssh:gpu-vm|shared::/w/same runtime:env-1|api::/w/api-y local|shared::/w/same |omni::/omni |omni::/w/Zeta |omni-ssh::/omni-ssh runtime:env-1|api::/api |lab::/lab |ext::/ext local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=omni::/w/feat-a#lineage:omni::/w/feat-a 2=omni::/w/feat-b#lineage:omni::/w/feat-b 3=omni::/w/feat-c 4=lab::/w/gitlab-mr 5=omni-ssh::/w/remote-x@ssh:gpu-vm 6=shared::/w/same@ssh:gpu-vm 7=api::/w/api-y@runtime:env-1 8=shared::/w/same@local 9=omni::/omni
+cmd1-9 unmounted: 1=omni::/w/feat-a 2=omni::/w/feat-b 3=omni::/w/feat-c 4=lab::/w/gitlab-mr 5=omni-ssh::/w/remote-x@ssh:gpu-vm 6=shared::/w/same@ssh:gpu-vm 7=api::/w/api-y@runtime:env-1 8=shared::/w/same@local 9=omni::/omni
+cmd ids unmounted: omni::/w/feat-a omni::/w/feat-b omni::/w/feat-c lab::/w/gitlab-mr omni-ssh::/w/remote-x shared::/w/same api::/w/api-y omni::/omni omni::/w/Zeta omni-ssh::/omni-ssh api::/api lab::/lab ext::/ext folder:fw-review folder:fw-notes folder:fw-remote
+-- collapsed: pinned lineage:omni::/w/feat-a --
+visible: omni::/w/feat-a omni-ssh::/w/remote-x omni::/w/feat-b api::/w/api-y lab::/w/gitlab-mr shared::/w/same shared::/w/same omni::/omni omni::/w/Zeta omni-ssh::/omni-ssh api::/api omni::/w/feat-c lab::/lab ext::/ext
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,lab::/w/gitlab-mr,omni::/w/feat-c] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni-ssh::/w/remote-x,omni::/w/feat-b,lab::/w/gitlab-mr,shared::/w/same,omni::/w/feat-c]
+HEADER key=all label="All" count=11 tone="text-foreground" icon=List hostCounts={runtime:env-1:2 local:7 ssh:gpu-vm:2} hostIds={runtime:env-1:[api::/w/api-y,api::/api] local:[shared::/w/same,omni::/omni,omni::/w/Zeta,lab::/lab,ext::/ext] ssh:gpu-vm:[omni-ssh::/omni-ssh]} ids=[api::/w/api-y,shared::/w/same,omni::/omni,omni::/w/Zeta,omni-ssh::/omni-ssh,api::/api,lab::/lab,ext::/ext]
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+SECTION pinned: pinned:|omni::/w/feat-a pinned:|omni::/w/feat-b pinned:|omni::/w/feat-c pinned:|lab::/w/gitlab-mr pinned:ssh:gpu-vm|omni-ssh::/w/remote-x pinned:ssh:gpu-vm|shared::/w/same
+renderedKeys: 17
+placeholders: -
+selectionOrder: runtime:env-1|api::/w/api-y local|shared::/w/same |omni::/omni |omni::/w/Zeta |omni-ssh::/omni-ssh runtime:env-1|api::/api |lab::/lab |ext::/ext local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=api::/w/api-y@runtime:env-1 2=shared::/w/same@local 3=omni::/omni 4=omni::/w/Zeta 5=omni-ssh::/omni-ssh 6=api::/api@runtime:env-1 7=lab::/lab 8=ext::/ext 9=folder:fw-review@local
+cmd1-9 unmounted: 1=api::/w/api-y@runtime:env-1 2=shared::/w/same@local 3=omni::/omni 4=omni::/w/Zeta 5=omni-ssh::/omni-ssh 6=api::/api@runtime:env-1 7=lab::/lab 8=ext::/ext 9=folder:fw-review@local
+cmd ids unmounted: api::/w/api-y shared::/w/same omni::/omni omni::/w/Zeta omni-ssh::/omni-ssh api::/api lab::/lab ext::/ext folder:fw-review folder:fw-notes folder:fw-remote
+=== sort=manual projectOrder=manual pinnedInGroups=true ===
+visible: omni::/w/feat-a omni-ssh::/w/remote-x omni::/w/feat-b api::/w/api-y lab::/w/gitlab-mr shared::/w/same shared::/w/same omni::/omni omni::/w/Zeta omni-ssh::/omni-ssh api::/api omni::/w/feat-c lab::/lab ext::/ext
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,lab::/w/gitlab-mr,omni::/w/feat-c] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni-ssh::/w/remote-x,omni::/w/feat-b,lab::/w/gitlab-mr,shared::/w/same,omni::/w/feat-c]
+ITEM rowKey=pinned:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a hostLabel="Local Linux" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:|omni::/w/feat-b depth=1 groupDepth=0 children=1 lineageKey=lineage:omni::/w/feat-b hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:|omni::/w/feat-c depth=2 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-b
+ITEM rowKey=pinned:|lab::/w/gitlab-mr depth=1 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" showProject=true placement=pinned owning=project:repo:lab parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="GPU VM" placement=pinned owning=project:repo:shared
+HEADER key=all label="All" count=17 tone="text-foreground" icon=List hostCounts={local:11 ssh:gpu-vm:4 runtime:env-1:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,lab::/w/gitlab-mr,shared::/w/same,omni::/omni,omni::/w/Zeta,omni::/w/feat-c,lab::/lab,ext::/ext] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same,omni-ssh::/omni-ssh] runtime:env-1:[api::/w/api-y,api::/api]} ids=[omni::/w/feat-a,omni-ssh::/w/remote-x,omni::/w/feat-b,api::/w/api-y,lab::/w/gitlab-mr,shared::/w/same,shared::/w/same,omni::/omni,omni::/w/Zeta,omni-ssh::/omni-ssh,api::/api,omni::/w/feat-c,lab::/lab,ext::/ext]
+ITEM rowKey=all:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/w/feat-b depth=1 groupDepth=0 children=1 lineageKey=lineage:omni::/w/feat-b hostLabel="Local Linux" placement=natural owning=project:p-omni parent=all:|omni::/w/feat-a
+ITEM rowKey=all:|omni::/w/feat-c depth=2 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni parent=all:|omni::/w/feat-b
+ITEM rowKey=all:|lab::/w/gitlab-mr depth=1 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" showProject=true placement=natural owning=project:repo:lab parent=all:|omni::/w/feat-a
+ITEM rowKey=all:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:repo:shared
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+PREFERRED |omni::/w/feat-a -> all:|omni::/w/feat-a
+PREFERRED |omni::/w/feat-b -> all:|omni::/w/feat-b
+PREFERRED |omni::/w/feat-c -> all:|omni::/w/feat-c
+PREFERRED |lab::/w/gitlab-mr -> all:|lab::/w/gitlab-mr
+PREFERRED ssh:gpu-vm|omni-ssh::/w/remote-x -> all:ssh:gpu-vm|omni-ssh::/w/remote-x
+PREFERRED ssh:gpu-vm|shared::/w/same -> all:ssh:gpu-vm|shared::/w/same
+renderedKeys: 29
+placeholders: -
+selectionOrder: |omni::/w/feat-a |omni::/w/feat-b |omni::/w/feat-c |lab::/w/gitlab-mr ssh:gpu-vm|omni-ssh::/w/remote-x runtime:env-1|api::/w/api-y ssh:gpu-vm|shared::/w/same local|shared::/w/same |omni::/omni |omni::/w/Zeta |omni-ssh::/omni-ssh runtime:env-1|api::/api |lab::/lab |ext::/ext local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=omni::/w/feat-a#lineage:omni::/w/feat-a 2=omni::/w/feat-b#lineage:omni::/w/feat-b 3=omni::/w/feat-c 4=lab::/w/gitlab-mr 5=omni-ssh::/w/remote-x@ssh:gpu-vm 6=api::/w/api-y@runtime:env-1 7=shared::/w/same@ssh:gpu-vm 8=shared::/w/same@local 9=omni::/omni
+cmd1-9 unmounted: 1=omni::/w/feat-a 2=omni::/w/feat-b 3=omni::/w/feat-c 4=lab::/w/gitlab-mr 5=omni-ssh::/w/remote-x@ssh:gpu-vm 6=api::/w/api-y@runtime:env-1 7=shared::/w/same@ssh:gpu-vm 8=shared::/w/same@local 9=omni::/omni
+cmd ids unmounted: omni::/w/feat-a omni::/w/feat-b omni::/w/feat-c lab::/w/gitlab-mr omni-ssh::/w/remote-x api::/w/api-y shared::/w/same omni::/omni omni::/w/Zeta omni-ssh::/omni-ssh api::/api lab::/lab ext::/ext folder:fw-review folder:fw-notes folder:fw-remote
+-- collapsed: pinned lineage:omni::/w/feat-a --
+visible: omni::/w/feat-a omni-ssh::/w/remote-x omni::/w/feat-b api::/w/api-y lab::/w/gitlab-mr shared::/w/same shared::/w/same omni::/omni omni::/w/Zeta omni-ssh::/omni-ssh api::/api omni::/w/feat-c lab::/lab ext::/ext
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,lab::/w/gitlab-mr,omni::/w/feat-c] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni-ssh::/w/remote-x,omni::/w/feat-b,lab::/w/gitlab-mr,shared::/w/same,omni::/w/feat-c]
+HEADER key=all label="All" count=17 tone="text-foreground" icon=List hostCounts={local:11 ssh:gpu-vm:4 runtime:env-1:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,lab::/w/gitlab-mr,shared::/w/same,omni::/omni,omni::/w/Zeta,omni::/w/feat-c,lab::/lab,ext::/ext] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same,omni-ssh::/omni-ssh] runtime:env-1:[api::/w/api-y,api::/api]} ids=[omni::/w/feat-a,omni-ssh::/w/remote-x,omni::/w/feat-b,api::/w/api-y,lab::/w/gitlab-mr,shared::/w/same,shared::/w/same,omni::/omni,omni::/w/Zeta,omni-ssh::/omni-ssh,api::/api,omni::/w/feat-c,lab::/lab,ext::/ext]
+ITEM rowKey=all:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a lineageCollapsed=true hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:repo:shared
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+SECTION pinned: pinned:|omni::/w/feat-a pinned:|omni::/w/feat-b pinned:|omni::/w/feat-c pinned:|lab::/w/gitlab-mr pinned:ssh:gpu-vm|omni-ssh::/w/remote-x pinned:ssh:gpu-vm|shared::/w/same
+SECTION all: all:|omni::/w/feat-a all:|omni::/w/feat-b all:|omni::/w/feat-c all:|lab::/w/gitlab-mr all:ssh:gpu-vm|omni-ssh::/w/remote-x all:runtime:env-1|api::/w/api-y all:ssh:gpu-vm|shared::/w/same all:local|shared::/w/same all:|omni::/omni all:|omni::/w/Zeta all:|omni-ssh::/omni-ssh all:runtime:env-1|api::/api all:|lab::/lab all:|ext::/ext
+PREFERRED |omni::/w/feat-a -> all:|omni::/w/feat-a
+PREFERRED |omni::/w/feat-b -> all:|omni::/w/feat-b
+PREFERRED |omni::/w/feat-c -> all:|omni::/w/feat-c
+PREFERRED |lab::/w/gitlab-mr -> all:|lab::/w/gitlab-mr
+PREFERRED ssh:gpu-vm|omni-ssh::/w/remote-x -> all:ssh:gpu-vm|omni-ssh::/w/remote-x
+PREFERRED ssh:gpu-vm|shared::/w/same -> all:ssh:gpu-vm|shared::/w/same
+renderedKeys: 20
+placeholders: -
+selectionOrder: |omni::/w/feat-a ssh:gpu-vm|omni-ssh::/w/remote-x runtime:env-1|api::/w/api-y ssh:gpu-vm|shared::/w/same local|shared::/w/same |omni::/omni |omni::/w/Zeta |omni-ssh::/omni-ssh runtime:env-1|api::/api |lab::/lab |ext::/ext local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=omni::/w/feat-a#lineage:omni::/w/feat-a 2=omni-ssh::/w/remote-x@ssh:gpu-vm 3=api::/w/api-y@runtime:env-1 4=shared::/w/same@ssh:gpu-vm 5=shared::/w/same@local 6=omni::/omni 7=omni::/w/Zeta 8=omni-ssh::/omni-ssh 9=api::/api@runtime:env-1
+cmd1-9 unmounted: 1=omni::/w/feat-a 2=omni-ssh::/w/remote-x@ssh:gpu-vm 3=api::/w/api-y@runtime:env-1 4=shared::/w/same@ssh:gpu-vm 5=shared::/w/same@local 6=omni::/omni 7=omni::/w/Zeta 8=omni-ssh::/omni-ssh 9=api::/api@runtime:env-1
+cmd ids unmounted: omni::/w/feat-a omni-ssh::/w/remote-x api::/w/api-y shared::/w/same omni::/omni omni::/w/Zeta omni-ssh::/omni-ssh api::/api lab::/lab ext::/ext folder:fw-review folder:fw-notes folder:fw-remote
+=== sort=manual projectOrder=recent pinnedInGroups=false === same as sort=manual projectOrder=manual pinnedInGroups=false
+=== sort=manual projectOrder=recent pinnedInGroups=true === same as sort=manual projectOrder=manual pinnedInGroups=true
+=== sort=name projectOrder=manual pinnedInGroups=false ===
+visible: api::/w/api-y omni::/w/feat-a omni::/w/feat-b omni::/w/feat-c lab::/w/gitlab-mr api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni::/omni omni-ssh::/w/remote-x shared::/w/same shared::/w/same omni::/w/Zeta
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,omni-ssh::/w/remote-x,shared::/w/same]
+ITEM rowKey=pinned:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a hostLabel="Local Linux" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:|omni::/w/feat-b depth=1 groupDepth=0 children=1 lineageKey=lineage:omni::/w/feat-b hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:|omni::/w/feat-c depth=2 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-b
+ITEM rowKey=pinned:|lab::/w/gitlab-mr depth=1 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" showProject=true placement=pinned owning=project:repo:lab parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="GPU VM" placement=pinned owning=project:repo:shared
+HEADER key=all label="All" count=11 tone="text-foreground" icon=List hostCounts={runtime:env-1:2 local:7 ssh:gpu-vm:2} hostIds={runtime:env-1:[api::/w/api-y,api::/api] local:[ext::/ext,lab::/lab,omni::/omni,shared::/w/same,omni::/w/Zeta] ssh:gpu-vm:[omni-ssh::/omni-ssh]} ids=[api::/w/api-y,api::/api,ext::/ext,lab::/lab,omni-ssh::/omni-ssh,omni::/omni,shared::/w/same,omni::/w/Zeta]
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+renderedKeys: 23
+placeholders: -
+selectionOrder: |omni::/w/feat-a |omni::/w/feat-b |omni::/w/feat-c |lab::/w/gitlab-mr ssh:gpu-vm|omni-ssh::/w/remote-x ssh:gpu-vm|shared::/w/same runtime:env-1|api::/w/api-y runtime:env-1|api::/api |ext::/ext |lab::/lab |omni-ssh::/omni-ssh |omni::/omni local|shared::/w/same |omni::/w/Zeta local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=omni::/w/feat-a#lineage:omni::/w/feat-a 2=omni::/w/feat-b#lineage:omni::/w/feat-b 3=omni::/w/feat-c 4=lab::/w/gitlab-mr 5=omni-ssh::/w/remote-x@ssh:gpu-vm 6=shared::/w/same@ssh:gpu-vm 7=api::/w/api-y@runtime:env-1 8=api::/api@runtime:env-1 9=ext::/ext
+cmd1-9 unmounted: 1=omni::/w/feat-a 2=omni::/w/feat-b 3=omni::/w/feat-c 4=lab::/w/gitlab-mr 5=omni-ssh::/w/remote-x@ssh:gpu-vm 6=shared::/w/same@ssh:gpu-vm 7=api::/w/api-y@runtime:env-1 8=api::/api@runtime:env-1 9=ext::/ext
+cmd ids unmounted: omni::/w/feat-a omni::/w/feat-b omni::/w/feat-c lab::/w/gitlab-mr omni-ssh::/w/remote-x shared::/w/same api::/w/api-y api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni::/omni omni::/w/Zeta folder:fw-review folder:fw-notes folder:fw-remote
+-- collapsed: pinned lineage:omni::/w/feat-a --
+visible: api::/w/api-y omni::/w/feat-a omni::/w/feat-b omni::/w/feat-c lab::/w/gitlab-mr api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni::/omni omni-ssh::/w/remote-x shared::/w/same shared::/w/same omni::/w/Zeta
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,omni-ssh::/w/remote-x,shared::/w/same]
+HEADER key=all label="All" count=11 tone="text-foreground" icon=List hostCounts={runtime:env-1:2 local:7 ssh:gpu-vm:2} hostIds={runtime:env-1:[api::/w/api-y,api::/api] local:[ext::/ext,lab::/lab,omni::/omni,shared::/w/same,omni::/w/Zeta] ssh:gpu-vm:[omni-ssh::/omni-ssh]} ids=[api::/w/api-y,api::/api,ext::/ext,lab::/lab,omni-ssh::/omni-ssh,omni::/omni,shared::/w/same,omni::/w/Zeta]
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+SECTION pinned: pinned:|omni::/w/feat-a pinned:|omni::/w/feat-b pinned:|omni::/w/feat-c pinned:|lab::/w/gitlab-mr pinned:ssh:gpu-vm|omni-ssh::/w/remote-x pinned:ssh:gpu-vm|shared::/w/same
+renderedKeys: 17
+placeholders: -
+selectionOrder: runtime:env-1|api::/w/api-y runtime:env-1|api::/api |ext::/ext |lab::/lab |omni-ssh::/omni-ssh |omni::/omni local|shared::/w/same |omni::/w/Zeta local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=api::/w/api-y@runtime:env-1 2=api::/api@runtime:env-1 3=ext::/ext 4=lab::/lab 5=omni-ssh::/omni-ssh 6=omni::/omni 7=shared::/w/same@local 8=omni::/w/Zeta 9=folder:fw-review@local
+cmd1-9 unmounted: 1=api::/w/api-y@runtime:env-1 2=api::/api@runtime:env-1 3=ext::/ext 4=lab::/lab 5=omni-ssh::/omni-ssh 6=omni::/omni 7=shared::/w/same@local 8=omni::/w/Zeta 9=folder:fw-review@local
+cmd ids unmounted: api::/w/api-y api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni::/omni shared::/w/same omni::/w/Zeta folder:fw-review folder:fw-notes folder:fw-remote
+=== sort=name projectOrder=manual pinnedInGroups=true ===
+visible: api::/w/api-y omni::/w/feat-a omni::/w/feat-b omni::/w/feat-c lab::/w/gitlab-mr api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni::/omni omni-ssh::/w/remote-x shared::/w/same shared::/w/same omni::/w/Zeta
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,omni-ssh::/w/remote-x,shared::/w/same]
+ITEM rowKey=pinned:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a hostLabel="Local Linux" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:|omni::/w/feat-b depth=1 groupDepth=0 children=1 lineageKey=lineage:omni::/w/feat-b hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:|omni::/w/feat-c depth=2 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-b
+ITEM rowKey=pinned:|lab::/w/gitlab-mr depth=1 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" showProject=true placement=pinned owning=project:repo:lab parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="GPU VM" placement=pinned owning=project:repo:shared
+HEADER key=all label="All" count=17 tone="text-foreground" icon=List hostCounts={runtime:env-1:2 local:11 ssh:gpu-vm:4} hostIds={runtime:env-1:[api::/w/api-y,api::/api] local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,ext::/ext,lab::/lab,omni::/omni,shared::/w/same,omni::/w/Zeta] ssh:gpu-vm:[omni-ssh::/omni-ssh,omni-ssh::/w/remote-x,shared::/w/same]} ids=[api::/w/api-y,omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,api::/api,ext::/ext,lab::/lab,omni-ssh::/omni-ssh,omni::/omni,omni-ssh::/w/remote-x,shared::/w/same,shared::/w/same,omni::/w/Zeta]
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/w/feat-b depth=1 groupDepth=0 children=1 lineageKey=lineage:omni::/w/feat-b hostLabel="Local Linux" placement=natural owning=project:p-omni parent=all:|omni::/w/feat-a
+ITEM rowKey=all:|omni::/w/feat-c depth=2 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni parent=all:|omni::/w/feat-b
+ITEM rowKey=all:|lab::/w/gitlab-mr depth=1 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" showProject=true placement=natural owning=project:repo:lab parent=all:|omni::/w/feat-a
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:repo:shared
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+PREFERRED |omni::/w/feat-a -> all:|omni::/w/feat-a
+PREFERRED |omni::/w/feat-b -> all:|omni::/w/feat-b
+PREFERRED |omni::/w/feat-c -> all:|omni::/w/feat-c
+PREFERRED |lab::/w/gitlab-mr -> all:|lab::/w/gitlab-mr
+PREFERRED ssh:gpu-vm|omni-ssh::/w/remote-x -> all:ssh:gpu-vm|omni-ssh::/w/remote-x
+PREFERRED ssh:gpu-vm|shared::/w/same -> all:ssh:gpu-vm|shared::/w/same
+renderedKeys: 29
+placeholders: -
+selectionOrder: runtime:env-1|api::/w/api-y |omni::/w/feat-a |omni::/w/feat-b |omni::/w/feat-c |lab::/w/gitlab-mr runtime:env-1|api::/api |ext::/ext |lab::/lab |omni-ssh::/omni-ssh |omni::/omni ssh:gpu-vm|omni-ssh::/w/remote-x local|shared::/w/same ssh:gpu-vm|shared::/w/same |omni::/w/Zeta local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=api::/w/api-y@runtime:env-1 2=omni::/w/feat-a#lineage:omni::/w/feat-a 3=omni::/w/feat-b#lineage:omni::/w/feat-b 4=omni::/w/feat-c 5=lab::/w/gitlab-mr 6=api::/api@runtime:env-1 7=ext::/ext 8=lab::/lab 9=omni-ssh::/omni-ssh
+cmd1-9 unmounted: 1=api::/w/api-y@runtime:env-1 2=omni::/w/feat-a 3=omni::/w/feat-b 4=omni::/w/feat-c 5=lab::/w/gitlab-mr 6=api::/api@runtime:env-1 7=ext::/ext 8=lab::/lab 9=omni-ssh::/omni-ssh
+cmd ids unmounted: api::/w/api-y omni::/w/feat-a omni::/w/feat-b omni::/w/feat-c lab::/w/gitlab-mr api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni::/omni omni-ssh::/w/remote-x shared::/w/same omni::/w/Zeta folder:fw-review folder:fw-notes folder:fw-remote
+-- collapsed: pinned lineage:omni::/w/feat-a --
+visible: api::/w/api-y omni::/w/feat-a omni::/w/feat-b omni::/w/feat-c lab::/w/gitlab-mr api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni::/omni omni-ssh::/w/remote-x shared::/w/same shared::/w/same omni::/w/Zeta
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,omni-ssh::/w/remote-x,shared::/w/same]
+HEADER key=all label="All" count=17 tone="text-foreground" icon=List hostCounts={runtime:env-1:2 local:11 ssh:gpu-vm:4} hostIds={runtime:env-1:[api::/w/api-y,api::/api] local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,ext::/ext,lab::/lab,omni::/omni,shared::/w/same,omni::/w/Zeta] ssh:gpu-vm:[omni-ssh::/omni-ssh,omni-ssh::/w/remote-x,shared::/w/same]} ids=[api::/w/api-y,omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,api::/api,ext::/ext,lab::/lab,omni-ssh::/omni-ssh,omni::/omni,omni-ssh::/w/remote-x,shared::/w/same,shared::/w/same,omni::/w/Zeta]
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a lineageCollapsed=true hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:repo:shared
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+SECTION pinned: pinned:|omni::/w/feat-a pinned:|omni::/w/feat-b pinned:|omni::/w/feat-c pinned:|lab::/w/gitlab-mr pinned:ssh:gpu-vm|omni-ssh::/w/remote-x pinned:ssh:gpu-vm|shared::/w/same
+SECTION all: all:runtime:env-1|api::/w/api-y all:|omni::/w/feat-a all:|omni::/w/feat-b all:|omni::/w/feat-c all:|lab::/w/gitlab-mr all:runtime:env-1|api::/api all:|ext::/ext all:|lab::/lab all:|omni-ssh::/omni-ssh all:|omni::/omni all:ssh:gpu-vm|omni-ssh::/w/remote-x all:local|shared::/w/same all:ssh:gpu-vm|shared::/w/same all:|omni::/w/Zeta
+PREFERRED |omni::/w/feat-a -> all:|omni::/w/feat-a
+PREFERRED |omni::/w/feat-b -> all:|omni::/w/feat-b
+PREFERRED |omni::/w/feat-c -> all:|omni::/w/feat-c
+PREFERRED |lab::/w/gitlab-mr -> all:|lab::/w/gitlab-mr
+PREFERRED ssh:gpu-vm|omni-ssh::/w/remote-x -> all:ssh:gpu-vm|omni-ssh::/w/remote-x
+PREFERRED ssh:gpu-vm|shared::/w/same -> all:ssh:gpu-vm|shared::/w/same
+renderedKeys: 20
+placeholders: -
+selectionOrder: runtime:env-1|api::/w/api-y |omni::/w/feat-a runtime:env-1|api::/api |ext::/ext |lab::/lab |omni-ssh::/omni-ssh |omni::/omni ssh:gpu-vm|omni-ssh::/w/remote-x local|shared::/w/same ssh:gpu-vm|shared::/w/same |omni::/w/Zeta local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=api::/w/api-y@runtime:env-1 2=omni::/w/feat-a#lineage:omni::/w/feat-a 3=api::/api@runtime:env-1 4=ext::/ext 5=lab::/lab 6=omni-ssh::/omni-ssh 7=omni::/omni 8=omni-ssh::/w/remote-x@ssh:gpu-vm 9=shared::/w/same@local
+cmd1-9 unmounted: 1=api::/w/api-y@runtime:env-1 2=omni::/w/feat-a 3=api::/api@runtime:env-1 4=ext::/ext 5=lab::/lab 6=omni-ssh::/omni-ssh 7=omni::/omni 8=omni-ssh::/w/remote-x@ssh:gpu-vm 9=shared::/w/same@local
+cmd ids unmounted: api::/w/api-y omni::/w/feat-a api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni::/omni omni-ssh::/w/remote-x shared::/w/same omni::/w/Zeta folder:fw-review folder:fw-notes folder:fw-remote
+=== sort=name projectOrder=recent pinnedInGroups=false === same as sort=name projectOrder=manual pinnedInGroups=false
+=== sort=name projectOrder=recent pinnedInGroups=true === same as sort=name projectOrder=manual pinnedInGroups=true
+=== sort=recent projectOrder=manual pinnedInGroups=false ===
+visible: omni::/w/Zeta omni::/w/feat-a api::/w/api-y omni::/w/feat-b omni::/omni omni::/w/feat-c lab::/w/gitlab-mr api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni-ssh::/w/remote-x shared::/w/same shared::/w/same
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,omni-ssh::/w/remote-x,shared::/w/same]
+ITEM rowKey=pinned:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a hostLabel="Local Linux" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:|omni::/w/feat-b depth=1 groupDepth=0 children=1 lineageKey=lineage:omni::/w/feat-b hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:|omni::/w/feat-c depth=2 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-b
+ITEM rowKey=pinned:|lab::/w/gitlab-mr depth=1 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" showProject=true placement=pinned owning=project:repo:lab parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="GPU VM" placement=pinned owning=project:repo:shared
+HEADER key=all label="All" count=11 tone="text-foreground" icon=List hostCounts={local:7 runtime:env-1:2 ssh:gpu-vm:2} hostIds={local:[omni::/w/Zeta,omni::/omni,ext::/ext,lab::/lab,shared::/w/same] runtime:env-1:[api::/w/api-y,api::/api] ssh:gpu-vm:[omni-ssh::/omni-ssh]} ids=[omni::/w/Zeta,api::/w/api-y,omni::/omni,api::/api,ext::/ext,lab::/lab,omni-ssh::/omni-ssh,shared::/w/same]
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+renderedKeys: 23
+placeholders: -
+selectionOrder: |omni::/w/feat-a |omni::/w/feat-b |omni::/w/feat-c |lab::/w/gitlab-mr ssh:gpu-vm|omni-ssh::/w/remote-x ssh:gpu-vm|shared::/w/same |omni::/w/Zeta runtime:env-1|api::/w/api-y |omni::/omni runtime:env-1|api::/api |ext::/ext |lab::/lab |omni-ssh::/omni-ssh local|shared::/w/same local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=omni::/w/feat-a#lineage:omni::/w/feat-a 2=omni::/w/feat-b#lineage:omni::/w/feat-b 3=omni::/w/feat-c 4=lab::/w/gitlab-mr 5=omni-ssh::/w/remote-x@ssh:gpu-vm 6=shared::/w/same@ssh:gpu-vm 7=omni::/w/Zeta 8=api::/w/api-y@runtime:env-1 9=omni::/omni
+cmd1-9 unmounted: 1=omni::/w/feat-a 2=omni::/w/feat-b 3=omni::/w/feat-c 4=lab::/w/gitlab-mr 5=omni-ssh::/w/remote-x@ssh:gpu-vm 6=shared::/w/same@ssh:gpu-vm 7=omni::/w/Zeta 8=api::/w/api-y@runtime:env-1 9=omni::/omni
+cmd ids unmounted: omni::/w/feat-a omni::/w/feat-b omni::/w/feat-c lab::/w/gitlab-mr omni-ssh::/w/remote-x shared::/w/same omni::/w/Zeta api::/w/api-y omni::/omni api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh folder:fw-review folder:fw-notes folder:fw-remote
+-- collapsed: pinned lineage:omni::/w/feat-a --
+visible: omni::/w/Zeta omni::/w/feat-a api::/w/api-y omni::/w/feat-b omni::/omni omni::/w/feat-c lab::/w/gitlab-mr api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni-ssh::/w/remote-x shared::/w/same shared::/w/same
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,omni-ssh::/w/remote-x,shared::/w/same]
+HEADER key=all label="All" count=11 tone="text-foreground" icon=List hostCounts={local:7 runtime:env-1:2 ssh:gpu-vm:2} hostIds={local:[omni::/w/Zeta,omni::/omni,ext::/ext,lab::/lab,shared::/w/same] runtime:env-1:[api::/w/api-y,api::/api] ssh:gpu-vm:[omni-ssh::/omni-ssh]} ids=[omni::/w/Zeta,api::/w/api-y,omni::/omni,api::/api,ext::/ext,lab::/lab,omni-ssh::/omni-ssh,shared::/w/same]
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+SECTION pinned: pinned:|omni::/w/feat-a pinned:|omni::/w/feat-b pinned:|omni::/w/feat-c pinned:|lab::/w/gitlab-mr pinned:ssh:gpu-vm|omni-ssh::/w/remote-x pinned:ssh:gpu-vm|shared::/w/same
+renderedKeys: 17
+placeholders: -
+selectionOrder: |omni::/w/Zeta runtime:env-1|api::/w/api-y |omni::/omni runtime:env-1|api::/api |ext::/ext |lab::/lab |omni-ssh::/omni-ssh local|shared::/w/same local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=omni::/w/Zeta 2=api::/w/api-y@runtime:env-1 3=omni::/omni 4=api::/api@runtime:env-1 5=ext::/ext 6=lab::/lab 7=omni-ssh::/omni-ssh 8=shared::/w/same@local 9=folder:fw-review@local
+cmd1-9 unmounted: 1=omni::/w/Zeta 2=api::/w/api-y@runtime:env-1 3=omni::/omni 4=api::/api@runtime:env-1 5=ext::/ext 6=lab::/lab 7=omni-ssh::/omni-ssh 8=shared::/w/same@local 9=folder:fw-review@local
+cmd ids unmounted: omni::/w/Zeta api::/w/api-y omni::/omni api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh shared::/w/same folder:fw-review folder:fw-notes folder:fw-remote
+=== sort=recent projectOrder=manual pinnedInGroups=true ===
+visible: omni::/w/Zeta omni::/w/feat-a api::/w/api-y omni::/w/feat-b omni::/omni omni::/w/feat-c lab::/w/gitlab-mr api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni-ssh::/w/remote-x shared::/w/same shared::/w/same
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,omni-ssh::/w/remote-x,shared::/w/same]
+ITEM rowKey=pinned:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a hostLabel="Local Linux" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:|omni::/w/feat-b depth=1 groupDepth=0 children=1 lineageKey=lineage:omni::/w/feat-b hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:|omni::/w/feat-c depth=2 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-b
+ITEM rowKey=pinned:|lab::/w/gitlab-mr depth=1 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" showProject=true placement=pinned owning=project:repo:lab parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="GPU VM" placement=pinned owning=project:repo:shared
+HEADER key=all label="All" count=17 tone="text-foreground" icon=List hostCounts={local:11 runtime:env-1:2 ssh:gpu-vm:4} hostIds={local:[omni::/w/Zeta,omni::/w/feat-a,omni::/w/feat-b,omni::/omni,omni::/w/feat-c,lab::/w/gitlab-mr,ext::/ext,lab::/lab,shared::/w/same] runtime:env-1:[api::/w/api-y,api::/api] ssh:gpu-vm:[omni-ssh::/omni-ssh,omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/Zeta,omni::/w/feat-a,api::/w/api-y,omni::/w/feat-b,omni::/omni,omni::/w/feat-c,lab::/w/gitlab-mr,api::/api,ext::/ext,lab::/lab,omni-ssh::/omni-ssh,omni-ssh::/w/remote-x,shared::/w/same,shared::/w/same]
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/w/feat-b depth=1 groupDepth=0 children=1 lineageKey=lineage:omni::/w/feat-b hostLabel="Local Linux" placement=natural owning=project:p-omni parent=all:|omni::/w/feat-a
+ITEM rowKey=all:|omni::/w/feat-c depth=2 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni parent=all:|omni::/w/feat-b
+ITEM rowKey=all:|lab::/w/gitlab-mr depth=1 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" showProject=true placement=natural owning=project:repo:lab parent=all:|omni::/w/feat-a
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="GPU VM" placement=natural owning=project:repo:shared
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+PREFERRED |omni::/w/feat-a -> all:|omni::/w/feat-a
+PREFERRED |omni::/w/feat-b -> all:|omni::/w/feat-b
+PREFERRED |omni::/w/feat-c -> all:|omni::/w/feat-c
+PREFERRED |lab::/w/gitlab-mr -> all:|lab::/w/gitlab-mr
+PREFERRED ssh:gpu-vm|omni-ssh::/w/remote-x -> all:ssh:gpu-vm|omni-ssh::/w/remote-x
+PREFERRED ssh:gpu-vm|shared::/w/same -> all:ssh:gpu-vm|shared::/w/same
+renderedKeys: 29
+placeholders: -
+selectionOrder: |omni::/w/Zeta |omni::/w/feat-a |omni::/w/feat-b |omni::/w/feat-c |lab::/w/gitlab-mr runtime:env-1|api::/w/api-y |omni::/omni runtime:env-1|api::/api |ext::/ext |lab::/lab |omni-ssh::/omni-ssh ssh:gpu-vm|omni-ssh::/w/remote-x local|shared::/w/same ssh:gpu-vm|shared::/w/same local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=omni::/w/Zeta 2=omni::/w/feat-a#lineage:omni::/w/feat-a 3=omni::/w/feat-b#lineage:omni::/w/feat-b 4=omni::/w/feat-c 5=lab::/w/gitlab-mr 6=api::/w/api-y@runtime:env-1 7=omni::/omni 8=api::/api@runtime:env-1 9=ext::/ext
+cmd1-9 unmounted: 1=omni::/w/Zeta 2=omni::/w/feat-a 3=omni::/w/feat-b 4=omni::/w/feat-c 5=lab::/w/gitlab-mr 6=api::/w/api-y@runtime:env-1 7=omni::/omni 8=api::/api@runtime:env-1 9=ext::/ext
+cmd ids unmounted: omni::/w/Zeta omni::/w/feat-a omni::/w/feat-b omni::/w/feat-c lab::/w/gitlab-mr api::/w/api-y omni::/omni api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni-ssh::/w/remote-x shared::/w/same folder:fw-review folder:fw-notes folder:fw-remote
+-- collapsed: pinned lineage:omni::/w/feat-a --
+visible: omni::/w/Zeta omni::/w/feat-a api::/w/api-y omni::/w/feat-b omni::/omni omni::/w/feat-c lab::/w/gitlab-mr api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni-ssh::/w/remote-x shared::/w/same shared::/w/same
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,omni-ssh::/w/remote-x,shared::/w/same]
+HEADER key=all label="All" count=17 tone="text-foreground" icon=List hostCounts={local:11 runtime:env-1:2 ssh:gpu-vm:4} hostIds={local:[omni::/w/Zeta,omni::/w/feat-a,omni::/w/feat-b,omni::/omni,omni::/w/feat-c,lab::/w/gitlab-mr,ext::/ext,lab::/lab,shared::/w/same] runtime:env-1:[api::/w/api-y,api::/api] ssh:gpu-vm:[omni-ssh::/omni-ssh,omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/Zeta,omni::/w/feat-a,api::/w/api-y,omni::/w/feat-b,omni::/omni,omni::/w/feat-c,lab::/w/gitlab-mr,api::/api,ext::/ext,lab::/lab,omni-ssh::/omni-ssh,omni-ssh::/w/remote-x,shared::/w/same,shared::/w/same]
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a lineageCollapsed=true hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="GPU VM" placement=natural owning=project:repo:shared
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+SECTION pinned: pinned:|omni::/w/feat-a pinned:|omni::/w/feat-b pinned:|omni::/w/feat-c pinned:|lab::/w/gitlab-mr pinned:ssh:gpu-vm|omni-ssh::/w/remote-x pinned:ssh:gpu-vm|shared::/w/same
+SECTION all: all:|omni::/w/Zeta all:|omni::/w/feat-a all:|omni::/w/feat-b all:|omni::/w/feat-c all:|lab::/w/gitlab-mr all:runtime:env-1|api::/w/api-y all:|omni::/omni all:runtime:env-1|api::/api all:|ext::/ext all:|lab::/lab all:|omni-ssh::/omni-ssh all:ssh:gpu-vm|omni-ssh::/w/remote-x all:local|shared::/w/same all:ssh:gpu-vm|shared::/w/same
+PREFERRED |omni::/w/feat-a -> all:|omni::/w/feat-a
+PREFERRED |omni::/w/feat-b -> all:|omni::/w/feat-b
+PREFERRED |omni::/w/feat-c -> all:|omni::/w/feat-c
+PREFERRED |lab::/w/gitlab-mr -> all:|lab::/w/gitlab-mr
+PREFERRED ssh:gpu-vm|omni-ssh::/w/remote-x -> all:ssh:gpu-vm|omni-ssh::/w/remote-x
+PREFERRED ssh:gpu-vm|shared::/w/same -> all:ssh:gpu-vm|shared::/w/same
+renderedKeys: 20
+placeholders: -
+selectionOrder: |omni::/w/Zeta |omni::/w/feat-a runtime:env-1|api::/w/api-y |omni::/omni runtime:env-1|api::/api |ext::/ext |lab::/lab |omni-ssh::/omni-ssh ssh:gpu-vm|omni-ssh::/w/remote-x local|shared::/w/same ssh:gpu-vm|shared::/w/same local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=omni::/w/Zeta 2=omni::/w/feat-a#lineage:omni::/w/feat-a 3=api::/w/api-y@runtime:env-1 4=omni::/omni 5=api::/api@runtime:env-1 6=ext::/ext 7=lab::/lab 8=omni-ssh::/omni-ssh 9=omni-ssh::/w/remote-x@ssh:gpu-vm
+cmd1-9 unmounted: 1=omni::/w/Zeta 2=omni::/w/feat-a 3=api::/w/api-y@runtime:env-1 4=omni::/omni 5=api::/api@runtime:env-1 6=ext::/ext 7=lab::/lab 8=omni-ssh::/omni-ssh 9=omni-ssh::/w/remote-x@ssh:gpu-vm
+cmd ids unmounted: omni::/w/Zeta omni::/w/feat-a api::/w/api-y omni::/omni api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni-ssh::/w/remote-x shared::/w/same folder:fw-review folder:fw-notes folder:fw-remote
+=== sort=recent projectOrder=recent pinnedInGroups=false === same as sort=recent projectOrder=manual pinnedInGroups=false
+=== sort=recent projectOrder=recent pinnedInGroups=true === same as sort=recent projectOrder=manual pinnedInGroups=true
+=== sort=smart projectOrder=manual pinnedInGroups=false ===
+visible: omni::/w/feat-a omni-ssh::/w/remote-x omni::/w/feat-b api::/w/api-y omni::/w/feat-c lab::/w/gitlab-mr omni::/w/Zeta shared::/w/same shared::/w/same omni::/omni omni-ssh::/omni-ssh api::/api lab::/lab ext::/ext
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni-ssh::/w/remote-x,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,shared::/w/same]
+ITEM rowKey=pinned:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a hostLabel="Local Linux" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:|omni::/w/feat-b depth=1 groupDepth=0 children=1 lineageKey=lineage:omni::/w/feat-b hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:|omni::/w/feat-c depth=2 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-b
+ITEM rowKey=pinned:|lab::/w/gitlab-mr depth=1 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" showProject=true placement=pinned owning=project:repo:lab parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="GPU VM" placement=pinned owning=project:repo:shared
+HEADER key=all label="All" count=11 tone="text-foreground" icon=List hostCounts={runtime:env-1:2 local:7 ssh:gpu-vm:2} hostIds={runtime:env-1:[api::/w/api-y,api::/api] local:[omni::/w/Zeta,shared::/w/same,omni::/omni,lab::/lab,ext::/ext] ssh:gpu-vm:[omni-ssh::/omni-ssh]} ids=[api::/w/api-y,omni::/w/Zeta,shared::/w/same,omni::/omni,omni-ssh::/omni-ssh,api::/api,lab::/lab,ext::/ext]
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+renderedKeys: 23
+placeholders: -
+selectionOrder: |omni::/w/feat-a |omni::/w/feat-b |omni::/w/feat-c |lab::/w/gitlab-mr ssh:gpu-vm|omni-ssh::/w/remote-x ssh:gpu-vm|shared::/w/same runtime:env-1|api::/w/api-y |omni::/w/Zeta local|shared::/w/same |omni::/omni |omni-ssh::/omni-ssh runtime:env-1|api::/api |lab::/lab |ext::/ext local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=omni::/w/feat-a#lineage:omni::/w/feat-a 2=omni::/w/feat-b#lineage:omni::/w/feat-b 3=omni::/w/feat-c 4=lab::/w/gitlab-mr 5=omni-ssh::/w/remote-x@ssh:gpu-vm 6=shared::/w/same@ssh:gpu-vm 7=api::/w/api-y@runtime:env-1 8=omni::/w/Zeta 9=shared::/w/same@local
+cmd1-9 unmounted: 1=omni::/w/feat-a 2=omni::/w/feat-b 3=omni::/w/feat-c 4=lab::/w/gitlab-mr 5=omni-ssh::/w/remote-x@ssh:gpu-vm 6=shared::/w/same@ssh:gpu-vm 7=api::/w/api-y@runtime:env-1 8=omni::/w/Zeta 9=shared::/w/same@local
+cmd ids unmounted: omni::/w/feat-a omni::/w/feat-b omni::/w/feat-c lab::/w/gitlab-mr omni-ssh::/w/remote-x shared::/w/same api::/w/api-y omni::/w/Zeta omni::/omni omni-ssh::/omni-ssh api::/api lab::/lab ext::/ext folder:fw-review folder:fw-notes folder:fw-remote
+-- collapsed: pinned lineage:omni::/w/feat-a --
+visible: omni::/w/feat-a omni-ssh::/w/remote-x omni::/w/feat-b api::/w/api-y omni::/w/feat-c lab::/w/gitlab-mr omni::/w/Zeta shared::/w/same shared::/w/same omni::/omni omni-ssh::/omni-ssh api::/api lab::/lab ext::/ext
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni-ssh::/w/remote-x,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,shared::/w/same]
+HEADER key=all label="All" count=11 tone="text-foreground" icon=List hostCounts={runtime:env-1:2 local:7 ssh:gpu-vm:2} hostIds={runtime:env-1:[api::/w/api-y,api::/api] local:[omni::/w/Zeta,shared::/w/same,omni::/omni,lab::/lab,ext::/ext] ssh:gpu-vm:[omni-ssh::/omni-ssh]} ids=[api::/w/api-y,omni::/w/Zeta,shared::/w/same,omni::/omni,omni-ssh::/omni-ssh,api::/api,lab::/lab,ext::/ext]
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+SECTION pinned: pinned:|omni::/w/feat-a pinned:|omni::/w/feat-b pinned:|omni::/w/feat-c pinned:|lab::/w/gitlab-mr pinned:ssh:gpu-vm|omni-ssh::/w/remote-x pinned:ssh:gpu-vm|shared::/w/same
+renderedKeys: 17
+placeholders: -
+selectionOrder: runtime:env-1|api::/w/api-y |omni::/w/Zeta local|shared::/w/same |omni::/omni |omni-ssh::/omni-ssh runtime:env-1|api::/api |lab::/lab |ext::/ext local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=api::/w/api-y@runtime:env-1 2=omni::/w/Zeta 3=shared::/w/same@local 4=omni::/omni 5=omni-ssh::/omni-ssh 6=api::/api@runtime:env-1 7=lab::/lab 8=ext::/ext 9=folder:fw-review@local
+cmd1-9 unmounted: 1=api::/w/api-y@runtime:env-1 2=omni::/w/Zeta 3=shared::/w/same@local 4=omni::/omni 5=omni-ssh::/omni-ssh 6=api::/api@runtime:env-1 7=lab::/lab 8=ext::/ext 9=folder:fw-review@local
+cmd ids unmounted: api::/w/api-y omni::/w/Zeta shared::/w/same omni::/omni omni-ssh::/omni-ssh api::/api lab::/lab ext::/ext folder:fw-review folder:fw-notes folder:fw-remote
+=== sort=smart projectOrder=manual pinnedInGroups=true ===
+visible: omni::/w/feat-a omni-ssh::/w/remote-x omni::/w/feat-b api::/w/api-y omni::/w/feat-c lab::/w/gitlab-mr omni::/w/Zeta shared::/w/same shared::/w/same omni::/omni omni-ssh::/omni-ssh api::/api lab::/lab ext::/ext
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni-ssh::/w/remote-x,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,shared::/w/same]
+ITEM rowKey=pinned:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a hostLabel="Local Linux" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:|omni::/w/feat-b depth=1 groupDepth=0 children=1 lineageKey=lineage:omni::/w/feat-b hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:|omni::/w/feat-c depth=2 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-b
+ITEM rowKey=pinned:|lab::/w/gitlab-mr depth=1 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" showProject=true placement=pinned owning=project:repo:lab parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="GPU VM" placement=pinned owning=project:repo:shared
+HEADER key=all label="All" count=17 tone="text-foreground" icon=List hostCounts={local:11 ssh:gpu-vm:4 runtime:env-1:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,omni::/w/Zeta,shared::/w/same,omni::/omni,lab::/lab,ext::/ext] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same,omni-ssh::/omni-ssh] runtime:env-1:[api::/w/api-y,api::/api]} ids=[omni::/w/feat-a,omni-ssh::/w/remote-x,omni::/w/feat-b,api::/w/api-y,omni::/w/feat-c,lab::/w/gitlab-mr,omni::/w/Zeta,shared::/w/same,shared::/w/same,omni::/omni,omni-ssh::/omni-ssh,api::/api,lab::/lab,ext::/ext]
+ITEM rowKey=all:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/w/feat-b depth=1 groupDepth=0 children=1 lineageKey=lineage:omni::/w/feat-b hostLabel="Local Linux" placement=natural owning=project:p-omni parent=all:|omni::/w/feat-a
+ITEM rowKey=all:|omni::/w/feat-c depth=2 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni parent=all:|omni::/w/feat-b
+ITEM rowKey=all:|lab::/w/gitlab-mr depth=1 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" showProject=true placement=natural owning=project:repo:lab parent=all:|omni::/w/feat-a
+ITEM rowKey=all:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:repo:shared
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+PREFERRED |omni::/w/feat-a -> all:|omni::/w/feat-a
+PREFERRED |omni::/w/feat-b -> all:|omni::/w/feat-b
+PREFERRED |omni::/w/feat-c -> all:|omni::/w/feat-c
+PREFERRED |lab::/w/gitlab-mr -> all:|lab::/w/gitlab-mr
+PREFERRED ssh:gpu-vm|omni-ssh::/w/remote-x -> all:ssh:gpu-vm|omni-ssh::/w/remote-x
+PREFERRED ssh:gpu-vm|shared::/w/same -> all:ssh:gpu-vm|shared::/w/same
+renderedKeys: 29
+placeholders: -
+selectionOrder: |omni::/w/feat-a |omni::/w/feat-b |omni::/w/feat-c |lab::/w/gitlab-mr ssh:gpu-vm|omni-ssh::/w/remote-x runtime:env-1|api::/w/api-y |omni::/w/Zeta ssh:gpu-vm|shared::/w/same local|shared::/w/same |omni::/omni |omni-ssh::/omni-ssh runtime:env-1|api::/api |lab::/lab |ext::/ext local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=omni::/w/feat-a#lineage:omni::/w/feat-a 2=omni::/w/feat-b#lineage:omni::/w/feat-b 3=omni::/w/feat-c 4=lab::/w/gitlab-mr 5=omni-ssh::/w/remote-x@ssh:gpu-vm 6=api::/w/api-y@runtime:env-1 7=omni::/w/Zeta 8=shared::/w/same@ssh:gpu-vm 9=shared::/w/same@local
+cmd1-9 unmounted: 1=omni::/w/feat-a 2=omni::/w/feat-b 3=omni::/w/feat-c 4=lab::/w/gitlab-mr 5=omni-ssh::/w/remote-x@ssh:gpu-vm 6=api::/w/api-y@runtime:env-1 7=omni::/w/Zeta 8=shared::/w/same@ssh:gpu-vm 9=shared::/w/same@local
+cmd ids unmounted: omni::/w/feat-a omni::/w/feat-b omni::/w/feat-c lab::/w/gitlab-mr omni-ssh::/w/remote-x api::/w/api-y omni::/w/Zeta shared::/w/same omni::/omni omni-ssh::/omni-ssh api::/api lab::/lab ext::/ext folder:fw-review folder:fw-notes folder:fw-remote
+-- collapsed: pinned lineage:omni::/w/feat-a --
+visible: omni::/w/feat-a omni-ssh::/w/remote-x omni::/w/feat-b api::/w/api-y omni::/w/feat-c lab::/w/gitlab-mr omni::/w/Zeta shared::/w/same shared::/w/same omni::/omni omni-ssh::/omni-ssh api::/api lab::/lab ext::/ext
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,omni-ssh::/w/remote-x,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,shared::/w/same]
+HEADER key=all label="All" count=17 tone="text-foreground" icon=List hostCounts={local:11 ssh:gpu-vm:4 runtime:env-1:2} hostIds={local:[omni::/w/feat-a,omni::/w/feat-b,omni::/w/feat-c,lab::/w/gitlab-mr,omni::/w/Zeta,shared::/w/same,omni::/omni,lab::/lab,ext::/ext] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same,omni-ssh::/omni-ssh] runtime:env-1:[api::/w/api-y,api::/api]} ids=[omni::/w/feat-a,omni-ssh::/w/remote-x,omni::/w/feat-b,api::/w/api-y,omni::/w/feat-c,lab::/w/gitlab-mr,omni::/w/Zeta,shared::/w/same,shared::/w/same,omni::/omni,omni-ssh::/omni-ssh,api::/api,lab::/lab,ext::/ext]
+ITEM rowKey=all:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a lineageCollapsed=true hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:repo:shared
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+SECTION pinned: pinned:|omni::/w/feat-a pinned:|omni::/w/feat-b pinned:|omni::/w/feat-c pinned:|lab::/w/gitlab-mr pinned:ssh:gpu-vm|omni-ssh::/w/remote-x pinned:ssh:gpu-vm|shared::/w/same
+SECTION all: all:|omni::/w/feat-a all:|omni::/w/feat-b all:|omni::/w/feat-c all:|lab::/w/gitlab-mr all:ssh:gpu-vm|omni-ssh::/w/remote-x all:runtime:env-1|api::/w/api-y all:|omni::/w/Zeta all:ssh:gpu-vm|shared::/w/same all:local|shared::/w/same all:|omni::/omni all:|omni-ssh::/omni-ssh all:runtime:env-1|api::/api all:|lab::/lab all:|ext::/ext
+PREFERRED |omni::/w/feat-a -> all:|omni::/w/feat-a
+PREFERRED |omni::/w/feat-b -> all:|omni::/w/feat-b
+PREFERRED |omni::/w/feat-c -> all:|omni::/w/feat-c
+PREFERRED |lab::/w/gitlab-mr -> all:|lab::/w/gitlab-mr
+PREFERRED ssh:gpu-vm|omni-ssh::/w/remote-x -> all:ssh:gpu-vm|omni-ssh::/w/remote-x
+PREFERRED ssh:gpu-vm|shared::/w/same -> all:ssh:gpu-vm|shared::/w/same
+renderedKeys: 20
+placeholders: -
+selectionOrder: |omni::/w/feat-a ssh:gpu-vm|omni-ssh::/w/remote-x runtime:env-1|api::/w/api-y |omni::/w/Zeta ssh:gpu-vm|shared::/w/same local|shared::/w/same |omni::/omni |omni-ssh::/omni-ssh runtime:env-1|api::/api |lab::/lab |ext::/ext local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=omni::/w/feat-a#lineage:omni::/w/feat-a 2=omni-ssh::/w/remote-x@ssh:gpu-vm 3=api::/w/api-y@runtime:env-1 4=omni::/w/Zeta 5=shared::/w/same@ssh:gpu-vm 6=shared::/w/same@local 7=omni::/omni 8=omni-ssh::/omni-ssh 9=api::/api@runtime:env-1
+cmd1-9 unmounted: 1=omni::/w/feat-a 2=omni-ssh::/w/remote-x@ssh:gpu-vm 3=api::/w/api-y@runtime:env-1 4=omni::/w/Zeta 5=shared::/w/same@ssh:gpu-vm 6=shared::/w/same@local 7=omni::/omni 8=omni-ssh::/omni-ssh 9=api::/api@runtime:env-1
+cmd ids unmounted: omni::/w/feat-a omni-ssh::/w/remote-x api::/w/api-y omni::/w/Zeta shared::/w/same omni::/omni omni-ssh::/omni-ssh api::/api lab::/lab ext::/ext folder:fw-review folder:fw-notes folder:fw-remote
+=== sort=smart projectOrder=recent pinnedInGroups=false === same as sort=smart projectOrder=manual pinnedInGroups=false
+=== sort=smart projectOrder=recent pinnedInGroups=true === same as sort=smart projectOrder=manual pinnedInGroups=true
+=== sort=repo projectOrder=manual pinnedInGroups=false ===
+visible: api::/w/api-y api::/api ext::/ext omni::/w/feat-a lab::/w/gitlab-mr lab::/lab omni::/w/feat-b omni::/w/feat-c omni-ssh::/omni-ssh omni::/omni omni-ssh::/w/remote-x omni::/w/Zeta shared::/w/same shared::/w/same
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,lab::/w/gitlab-mr,omni::/w/feat-b,omni::/w/feat-c] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,lab::/w/gitlab-mr,omni::/w/feat-b,omni::/w/feat-c,omni-ssh::/w/remote-x,shared::/w/same]
+ITEM rowKey=pinned:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a hostLabel="Local Linux" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:|lab::/w/gitlab-mr depth=1 groupDepth=0 children=0 hostLabel="Local Linux" showProject=true placement=pinned owning=project:repo:lab parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:|omni::/w/feat-b depth=1 groupDepth=0 lastChild=true children=1 lineageKey=lineage:omni::/w/feat-b hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:|omni::/w/feat-c depth=2 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-b
+ITEM rowKey=pinned:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="GPU VM" placement=pinned owning=project:repo:shared
+HEADER key=all label="All" count=11 tone="text-foreground" icon=List hostCounts={runtime:env-1:2 local:7 ssh:gpu-vm:2} hostIds={runtime:env-1:[api::/w/api-y,api::/api] local:[ext::/ext,lab::/lab,omni::/omni,omni::/w/Zeta,shared::/w/same] ssh:gpu-vm:[omni-ssh::/omni-ssh]} ids=[api::/w/api-y,api::/api,ext::/ext,lab::/lab,omni-ssh::/omni-ssh,omni::/omni,omni::/w/Zeta,shared::/w/same]
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+renderedKeys: 23
+placeholders: -
+selectionOrder: |omni::/w/feat-a |lab::/w/gitlab-mr |omni::/w/feat-b |omni::/w/feat-c ssh:gpu-vm|omni-ssh::/w/remote-x ssh:gpu-vm|shared::/w/same runtime:env-1|api::/w/api-y runtime:env-1|api::/api |ext::/ext |lab::/lab |omni-ssh::/omni-ssh |omni::/omni |omni::/w/Zeta local|shared::/w/same local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=omni::/w/feat-a#lineage:omni::/w/feat-a 2=lab::/w/gitlab-mr 3=omni::/w/feat-b#lineage:omni::/w/feat-b 4=omni::/w/feat-c 5=omni-ssh::/w/remote-x@ssh:gpu-vm 6=shared::/w/same@ssh:gpu-vm 7=api::/w/api-y@runtime:env-1 8=api::/api@runtime:env-1 9=ext::/ext
+cmd1-9 unmounted: 1=omni::/w/feat-a 2=lab::/w/gitlab-mr 3=omni::/w/feat-b 4=omni::/w/feat-c 5=omni-ssh::/w/remote-x@ssh:gpu-vm 6=shared::/w/same@ssh:gpu-vm 7=api::/w/api-y@runtime:env-1 8=api::/api@runtime:env-1 9=ext::/ext
+cmd ids unmounted: omni::/w/feat-a lab::/w/gitlab-mr omni::/w/feat-b omni::/w/feat-c omni-ssh::/w/remote-x shared::/w/same api::/w/api-y api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni::/omni omni::/w/Zeta folder:fw-review folder:fw-notes folder:fw-remote
+-- collapsed: pinned lineage:omni::/w/feat-a --
+visible: api::/w/api-y api::/api ext::/ext omni::/w/feat-a lab::/w/gitlab-mr lab::/lab omni::/w/feat-b omni::/w/feat-c omni-ssh::/omni-ssh omni::/omni omni-ssh::/w/remote-x omni::/w/Zeta shared::/w/same shared::/w/same
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,lab::/w/gitlab-mr,omni::/w/feat-b,omni::/w/feat-c] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,lab::/w/gitlab-mr,omni::/w/feat-b,omni::/w/feat-c,omni-ssh::/w/remote-x,shared::/w/same]
+HEADER key=all label="All" count=11 tone="text-foreground" icon=List hostCounts={runtime:env-1:2 local:7 ssh:gpu-vm:2} hostIds={runtime:env-1:[api::/w/api-y,api::/api] local:[ext::/ext,lab::/lab,omni::/omni,omni::/w/Zeta,shared::/w/same] ssh:gpu-vm:[omni-ssh::/omni-ssh]} ids=[api::/w/api-y,api::/api,ext::/ext,lab::/lab,omni-ssh::/omni-ssh,omni::/omni,omni::/w/Zeta,shared::/w/same]
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+SECTION pinned: pinned:|omni::/w/feat-a pinned:|lab::/w/gitlab-mr pinned:|omni::/w/feat-b pinned:|omni::/w/feat-c pinned:ssh:gpu-vm|omni-ssh::/w/remote-x pinned:ssh:gpu-vm|shared::/w/same
+renderedKeys: 17
+placeholders: -
+selectionOrder: runtime:env-1|api::/w/api-y runtime:env-1|api::/api |ext::/ext |lab::/lab |omni-ssh::/omni-ssh |omni::/omni |omni::/w/Zeta local|shared::/w/same local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=api::/w/api-y@runtime:env-1 2=api::/api@runtime:env-1 3=ext::/ext 4=lab::/lab 5=omni-ssh::/omni-ssh 6=omni::/omni 7=omni::/w/Zeta 8=shared::/w/same@local 9=folder:fw-review@local
+cmd1-9 unmounted: 1=api::/w/api-y@runtime:env-1 2=api::/api@runtime:env-1 3=ext::/ext 4=lab::/lab 5=omni-ssh::/omni-ssh 6=omni::/omni 7=omni::/w/Zeta 8=shared::/w/same@local 9=folder:fw-review@local
+cmd ids unmounted: api::/w/api-y api::/api ext::/ext lab::/lab omni-ssh::/omni-ssh omni::/omni omni::/w/Zeta shared::/w/same folder:fw-review folder:fw-notes folder:fw-remote
+=== sort=repo projectOrder=manual pinnedInGroups=true ===
+visible: api::/w/api-y api::/api ext::/ext omni::/w/feat-a lab::/w/gitlab-mr lab::/lab omni::/w/feat-b omni::/w/feat-c omni-ssh::/omni-ssh omni::/omni omni-ssh::/w/remote-x omni::/w/Zeta shared::/w/same shared::/w/same
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,lab::/w/gitlab-mr,omni::/w/feat-b,omni::/w/feat-c] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,lab::/w/gitlab-mr,omni::/w/feat-b,omni::/w/feat-c,omni-ssh::/w/remote-x,shared::/w/same]
+ITEM rowKey=pinned:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a hostLabel="Local Linux" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:|lab::/w/gitlab-mr depth=1 groupDepth=0 children=0 hostLabel="Local Linux" showProject=true placement=pinned owning=project:repo:lab parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:|omni::/w/feat-b depth=1 groupDepth=0 lastChild=true children=1 lineageKey=lineage:omni::/w/feat-b hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-a
+ITEM rowKey=pinned:|omni::/w/feat-c depth=2 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=pinned owning=project:p-omni parent=pinned:|omni::/w/feat-b
+ITEM rowKey=pinned:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=pinned owning=project:p-omni
+ITEM rowKey=pinned:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="GPU VM" placement=pinned owning=project:repo:shared
+HEADER key=all label="All" count=17 tone="text-foreground" icon=List hostCounts={runtime:env-1:2 local:11 ssh:gpu-vm:4} hostIds={runtime:env-1:[api::/w/api-y,api::/api] local:[ext::/ext,omni::/w/feat-a,lab::/w/gitlab-mr,lab::/lab,omni::/w/feat-b,omni::/w/feat-c,omni::/omni,omni::/w/Zeta,shared::/w/same] ssh:gpu-vm:[omni-ssh::/omni-ssh,omni-ssh::/w/remote-x,shared::/w/same]} ids=[api::/w/api-y,api::/api,ext::/ext,omni::/w/feat-a,lab::/w/gitlab-mr,lab::/lab,omni::/w/feat-b,omni::/w/feat-c,omni-ssh::/omni-ssh,omni::/omni,omni-ssh::/w/remote-x,omni::/w/Zeta,shared::/w/same,shared::/w/same]
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+ITEM rowKey=all:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|lab::/w/gitlab-mr depth=1 groupDepth=0 children=0 hostLabel="Local Linux" showProject=true placement=natural owning=project:repo:lab parent=all:|omni::/w/feat-a
+ITEM rowKey=all:|omni::/w/feat-b depth=1 groupDepth=0 lastChild=true children=1 lineageKey=lineage:omni::/w/feat-b hostLabel="Local Linux" placement=natural owning=project:p-omni parent=all:|omni::/w/feat-a
+ITEM rowKey=all:|omni::/w/feat-c depth=2 groupDepth=0 lastChild=true children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni parent=all:|omni::/w/feat-b
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="GPU VM" placement=natural owning=project:repo:shared
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+PREFERRED |omni::/w/feat-a -> all:|omni::/w/feat-a
+PREFERRED |lab::/w/gitlab-mr -> all:|lab::/w/gitlab-mr
+PREFERRED |omni::/w/feat-b -> all:|omni::/w/feat-b
+PREFERRED |omni::/w/feat-c -> all:|omni::/w/feat-c
+PREFERRED ssh:gpu-vm|omni-ssh::/w/remote-x -> all:ssh:gpu-vm|omni-ssh::/w/remote-x
+PREFERRED ssh:gpu-vm|shared::/w/same -> all:ssh:gpu-vm|shared::/w/same
+renderedKeys: 29
+placeholders: -
+selectionOrder: runtime:env-1|api::/w/api-y runtime:env-1|api::/api |ext::/ext |omni::/w/feat-a |lab::/w/gitlab-mr |omni::/w/feat-b |omni::/w/feat-c |lab::/lab |omni-ssh::/omni-ssh |omni::/omni ssh:gpu-vm|omni-ssh::/w/remote-x |omni::/w/Zeta local|shared::/w/same ssh:gpu-vm|shared::/w/same local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=api::/w/api-y@runtime:env-1 2=api::/api@runtime:env-1 3=ext::/ext 4=omni::/w/feat-a#lineage:omni::/w/feat-a 5=lab::/w/gitlab-mr 6=omni::/w/feat-b#lineage:omni::/w/feat-b 7=omni::/w/feat-c 8=lab::/lab 9=omni-ssh::/omni-ssh
+cmd1-9 unmounted: 1=api::/w/api-y@runtime:env-1 2=api::/api@runtime:env-1 3=ext::/ext 4=omni::/w/feat-a 5=lab::/w/gitlab-mr 6=omni::/w/feat-b 7=omni::/w/feat-c 8=lab::/lab 9=omni-ssh::/omni-ssh
+cmd ids unmounted: api::/w/api-y api::/api ext::/ext omni::/w/feat-a lab::/w/gitlab-mr omni::/w/feat-b omni::/w/feat-c lab::/lab omni-ssh::/omni-ssh omni::/omni omni-ssh::/w/remote-x omni::/w/Zeta shared::/w/same folder:fw-review folder:fw-notes folder:fw-remote
+-- collapsed: pinned lineage:omni::/w/feat-a --
+visible: api::/w/api-y api::/api ext::/ext omni::/w/feat-a lab::/w/gitlab-mr lab::/lab omni::/w/feat-b omni::/w/feat-c omni-ssh::/omni-ssh omni::/omni omni-ssh::/w/remote-x omni::/w/Zeta shared::/w/same shared::/w/same
+PENDING key=pending:creation-1 creation=creation-1 repo=api
+HEADER key=pinned label="Pinned" count=6 tone="text-foreground" icon=Pin hostCounts={local:4 ssh:gpu-vm:2} hostIds={local:[omni::/w/feat-a,lab::/w/gitlab-mr,omni::/w/feat-b,omni::/w/feat-c] ssh:gpu-vm:[omni-ssh::/w/remote-x,shared::/w/same]} ids=[omni::/w/feat-a,lab::/w/gitlab-mr,omni::/w/feat-b,omni::/w/feat-c,omni-ssh::/w/remote-x,shared::/w/same]
+HEADER key=all label="All" count=17 tone="text-foreground" icon=List hostCounts={runtime:env-1:2 local:11 ssh:gpu-vm:4} hostIds={runtime:env-1:[api::/w/api-y,api::/api] local:[ext::/ext,omni::/w/feat-a,lab::/w/gitlab-mr,lab::/lab,omni::/w/feat-b,omni::/w/feat-c,omni::/omni,omni::/w/Zeta,shared::/w/same] ssh:gpu-vm:[omni-ssh::/omni-ssh,omni-ssh::/w/remote-x,shared::/w/same]} ids=[api::/w/api-y,api::/api,ext::/ext,omni::/w/feat-a,lab::/w/gitlab-mr,lab::/lab,omni::/w/feat-b,omni::/w/feat-c,omni-ssh::/omni-ssh,omni::/omni,omni-ssh::/w/remote-x,omni::/w/Zeta,shared::/w/same,shared::/w/same]
+ITEM rowKey=all:runtime:env-1|api::/w/api-y depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:runtime:env-1|api::/api depth=0 groupDepth=0 children=0 hostLabel="env-1" placement=natural owning=project:repo:api
+ITEM rowKey=all:|ext::/ext depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:ext
+ITEM rowKey=all:|omni::/w/feat-a depth=0 groupDepth=0 children=2 lineageKey=lineage:omni::/w/feat-a lineageCollapsed=true hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:|lab::/lab depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:lab
+ITEM rowKey=all:|omni-ssh::/omni-ssh depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/omni depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:ssh:gpu-vm|omni-ssh::/w/remote-x depth=0 groupDepth=0 children=0 hostLabel="GPU VM" placement=natural owning=project:p-omni
+ITEM rowKey=all:|omni::/w/Zeta depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:p-omni
+ITEM rowKey=all:local|shared::/w/same depth=0 groupDepth=0 children=0 hostLabel="Local Linux" placement=natural owning=project:repo:shared
+ITEM rowKey=all:ssh:gpu-vm|shared::/w/same depth=0 groupDepth=0 lastChild=true children=0 hostLabel="GPU VM" placement=natural owning=project:repo:shared
+FOLDER key=folder-workspace:local|folder:fw-review projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:local|folder:fw-notes projectGroup=pg-folders depth=0 groupDepth=0
+FOLDER key=folder-workspace:ssh:gpu-vm|folder:fw-remote projectGroup=pg-remote-folders depth=0 groupDepth=0
+SECTION pinned: pinned:|omni::/w/feat-a pinned:|lab::/w/gitlab-mr pinned:|omni::/w/feat-b pinned:|omni::/w/feat-c pinned:ssh:gpu-vm|omni-ssh::/w/remote-x pinned:ssh:gpu-vm|shared::/w/same
+SECTION all: all:runtime:env-1|api::/w/api-y all:runtime:env-1|api::/api all:|ext::/ext all:|omni::/w/feat-a all:|lab::/w/gitlab-mr all:|omni::/w/feat-b all:|omni::/w/feat-c all:|lab::/lab all:|omni-ssh::/omni-ssh all:|omni::/omni all:ssh:gpu-vm|omni-ssh::/w/remote-x all:|omni::/w/Zeta all:local|shared::/w/same all:ssh:gpu-vm|shared::/w/same
+PREFERRED |omni::/w/feat-a -> all:|omni::/w/feat-a
+PREFERRED |lab::/w/gitlab-mr -> all:|lab::/w/gitlab-mr
+PREFERRED |omni::/w/feat-b -> all:|omni::/w/feat-b
+PREFERRED |omni::/w/feat-c -> all:|omni::/w/feat-c
+PREFERRED ssh:gpu-vm|omni-ssh::/w/remote-x -> all:ssh:gpu-vm|omni-ssh::/w/remote-x
+PREFERRED ssh:gpu-vm|shared::/w/same -> all:ssh:gpu-vm|shared::/w/same
+renderedKeys: 20
+placeholders: -
+selectionOrder: runtime:env-1|api::/w/api-y runtime:env-1|api::/api |ext::/ext |omni::/w/feat-a |lab::/lab |omni-ssh::/omni-ssh |omni::/omni ssh:gpu-vm|omni-ssh::/w/remote-x |omni::/w/Zeta local|shared::/w/same ssh:gpu-vm|shared::/w/same local|folder:fw-review local|folder:fw-notes ssh:gpu-vm|folder:fw-remote
+cmd1-9 mounted: 1=api::/w/api-y@runtime:env-1 2=api::/api@runtime:env-1 3=ext::/ext 4=omni::/w/feat-a#lineage:omni::/w/feat-a 5=lab::/lab 6=omni-ssh::/omni-ssh 7=omni::/omni 8=omni-ssh::/w/remote-x@ssh:gpu-vm 9=omni::/w/Zeta
+cmd1-9 unmounted: 1=api::/w/api-y@runtime:env-1 2=api::/api@runtime:env-1 3=ext::/ext 4=omni::/w/feat-a 5=lab::/lab 6=omni-ssh::/omni-ssh 7=omni::/omni 8=omni-ssh::/w/remote-x@ssh:gpu-vm 9=omni::/w/Zeta
+cmd ids unmounted: api::/w/api-y api::/api ext::/ext omni::/w/feat-a lab::/lab omni-ssh::/omni-ssh omni::/omni omni-ssh::/w/remote-x omni::/w/Zeta shared::/w/same folder:fw-review folder:fw-notes folder:fw-remote
+=== sort=repo projectOrder=recent pinnedInGroups=false === same as sort=repo projectOrder=manual pinnedInGroups=false
+=== sort=repo projectOrder=recent pinnedInGroups=true === same as sort=repo projectOrder=manual pinnedInGroups=true

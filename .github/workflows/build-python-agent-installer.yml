@@ -1,0 +1,61 @@
+name: Build Python Agent Installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-python-agent-installer.yml'
+      - '.env.example'
+      - 'agent.py'
+      - 'assets/**'
+      - 'branding.py'
+      - 'build.py'
+      - 'installer.iss'
+      - 'omni-agent.spec'
+      - 'requirements-build.txt'
+      - 'requirements.txt'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-agent-installer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements-build.txt
+            requirements.txt
+      - name: Install Python build dependencies
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\python.exe -m pip install --upgrade pip
+          .\.venv\Scripts\python.exe -m pip install -r requirements-build.txt -r requirements.txt
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          choco install innosetup --yes --no-progress
+          $iscc = Get-Command ISCC.exe -ErrorAction Stop
+          Split-Path $iscc.Source | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Build installer
+        shell: pwsh
+        run: .\.venv\Scripts\python.exe build.py
+      - name: Upload installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: OMNI-Agent-Setup-1.0.0
+          path: installer/OMNI-Agent-Setup-1.0.0.exe
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

@@ -1,0 +1,11 @@
+{
+  "extraKnownMarketplaces": {
+    "omni-agent-plugins": {
+      "source": { "source": "directory", "path": "./config/agent-plugins" }
+    }
+  },
+  "enabledPlugins": {
+    "omni-typescript@omni-agent-plugins": true,
+    "typescript-lsp@claude-plugins-official": false
+  }
+}
