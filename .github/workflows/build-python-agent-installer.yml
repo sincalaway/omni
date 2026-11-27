@@ -57,11 +57,28 @@ jobs:
       - name: Build installer
         shell: pwsh
         run: .\.venv\Scripts\python.exe build.py
+      - name: Verify installer shortcuts
+        shell: pwsh
+        run: |
+          $installer = Resolve-Path "installer\OMNI-Agent-Setup-1.0.1.exe"
+          $process = Start-Process -FilePath $installer.Path -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/TASKS=desktopicon' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Installer exited with code $($process.ExitCode)" }
+          $shortcutPaths = @(
+            (Join-Path ([Environment]::GetFolderPath('Desktop')) 'OMNI AGENT.lnk'),
+            (Join-Path ([Environment]::GetFolderPath('Programs')) 'OMNI AGENT\OMNI AGENT 命令行.lnk')
+          )
+          $shell = New-Object -ComObject WScript.Shell
+          $expected = Join-Path $env:WINDIR 'System32\cmd.exe'
+          foreach ($path in $shortcutPaths) {
+            if (-not (Test-Path $path)) { throw "Missing shortcut: $path" }
+            $target = $shell.CreateShortcut($path).TargetPath
+            if ($target -ine $expected) { throw "Unexpected shortcut target for ${path}: $target" }
+          }
       - name: Upload installer
         uses: actions/upload-artifact@v7
         with:
-          name: OMNI-Agent-Setup-1.0.0
-          path: installer/OMNI-Agent-Setup-1.0.0.exe
+          name: OMNI-Agent-Setup-1.0.1
+          path: installer/OMNI-Agent-Setup-1.0.1.exe
           if-no-files-found: error
           retention-days: 30
           compression-level: 0
@@ -77,22 +94,22 @@ jobs:
       - name: Download installer
         uses: actions/download-artifact@v8
         with:
-          name: OMNI-Agent-Setup-1.0.0
+          name: OMNI-Agent-Setup-1.0.1
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: omni-agent-v1.0.0
-          RELEASE_TITLE: OMNI Agent 1.0.0 Installer
+          RELEASE_TAG: omni-agent-v1.0.1
+          RELEASE_TITLE: OMNI Agent 1.0.1 Installer
         shell: bash
         run: |
           set -euo pipefail
           notes="$(printf '%s\n' \
-            'OMNI Agent 1.0.0 Windows installer, built by GitHub Actions.' \
+            'OMNI Agent 1.0.1 Windows installer, built by GitHub Actions.' \
             '' \
             "- Build run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
-            "- File size: $(stat -c %s OMNI-Agent-Setup-1.0.0.exe) bytes" \
-            "- SHA-256: $(sha256sum OMNI-Agent-Setup-1.0.0.exe | cut -d' ' -f1)")"
-          gh release create "$RELEASE_TAG" OMNI-Agent-Setup-1.0.0.exe \
+            "- File size: $(stat -c %s OMNI-Agent-Setup-1.0.1.exe) bytes" \
+            "- SHA-256: $(sha256sum OMNI-Agent-Setup-1.0.1.exe | cut -d' ' -f1)")"
+          gh release create "$RELEASE_TAG" OMNI-Agent-Setup-1.0.1.exe \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "$RELEASE_TITLE" \

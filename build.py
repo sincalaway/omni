@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DIST_DIR = ROOT / "dist" / "OMNI-Agent"
-INSTALLER = ROOT / "installer" / "OMNI-Agent-Setup-1.0.0.exe"
+INSTALLER = ROOT / "installer" / "OMNI-Agent-Setup-1.0.1.exe"
 
 
 def run(command: list[str]) -> None:

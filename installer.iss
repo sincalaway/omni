@@ -1,5 +1,5 @@
 #define MyAppName "OMNI AGENT"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "OMNI AGENT"
 #define MyAppExeName "OMNI-Agent.exe"
 
@@ -31,9 +31,9 @@ Source: "assets\logos\*.png"; DestDir: "{app}\assets\logos"; Flags: ignoreversio
 Source: ".env.example"; DestDir: "{app}"; Flags: onlyifdoesntexist
 
 [Icons]
-Name: "{group}\OMNI AGENT 命令行"; Filename: "{win}\cmd.exe"; Parameters: "/K cd /d ""{app}"""; WorkingDir: "{app}"; IconFilename: "{app}\{#MyAppExeName}"
+Name: "{group}\OMNI AGENT 命令行"; Filename: "{sys}\cmd.exe"; Parameters: "/K cd /d ""{app}"""; WorkingDir: "{app}"; IconFilename: "{app}\{#MyAppExeName}"
 Name: "{group}\Uninstall OMNI AGENT"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\OMNI AGENT"; Filename: "{win}\cmd.exe"; Parameters: "/K cd /d ""{app}"""; WorkingDir: "{app}"; Tasks: desktopicon; IconFilename: "{app}\{#MyAppExeName}"
+Name: "{autodesktop}\OMNI AGENT"; Filename: "{sys}\cmd.exe"; Parameters: "/K cd /d ""{app}"""; WorkingDir: "{app}"; Tasks: desktopicon; IconFilename: "{app}\{#MyAppExeName}"
 
 [Tasks]
 Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: "附加任务："; Flags: checkedonce

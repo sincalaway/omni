@@ -181,12 +181,12 @@ python build.py
 产物：
 
 - `dist/OMNI-Agent/OMNI-Agent.exe`
-- `installer/OMNI-Agent-Setup-1.0.0.exe`
+- `installer/OMNI-Agent-Setup-1.0.1.exe`
 
 也可以通过 GitHub Actions 构建并发布：
 
 - [构建工作流](https://github.com/sincalaway/omni/actions/workflows/build-python-agent-installer.yml)
-- [Python Agent 1.0.0 Release](https://github.com/sincalaway/omni/releases/tag/omni-agent-v1.0.0)
+- [Python Agent 1.0.1 Release](https://github.com/sincalaway/omni/releases/tag/omni-agent-v1.0.1)
 
 ## 文档与反馈
 
