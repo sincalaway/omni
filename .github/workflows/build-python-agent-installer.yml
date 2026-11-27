@@ -58,7 +58,7 @@ jobs:
         shell: pwsh
         run: .\.venv\Scripts\python.exe build.py
       - name: Verify installer shortcuts
-        shell: pwsh
+        shell: powershell
         run: |
           $installer = Resolve-Path "installer\OMNI-Agent-Setup-1.0.1.exe"
           $process = Start-Process -FilePath $installer.Path -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/TASKS=desktopicon' -Wait -PassThru
@@ -71,7 +71,10 @@ jobs:
           $expected = Join-Path $env:WINDIR 'System32\cmd.exe'
           foreach ($path in $shortcutPaths) {
             if (-not (Test-Path $path)) { throw "Missing shortcut: $path" }
-            $target = $shell.CreateShortcut($path).TargetPath
+            $shortcut = $shell.CreateShortcut($path)
+            $target = [string]$shortcut.TargetPath
+            Write-Host "Shortcut target for ${path}: $target"
+            if ([string]::IsNullOrWhiteSpace($target)) { throw "Empty shortcut target: $path" }
             if ($target -ine $expected) { throw "Unexpected shortcut target for ${path}: $target" }
           }
       - name: Upload installer
