@@ -1,340 +1,201 @@
-<h1 align="center">
-  <a href="https://omni.dev"><img src="resources/build/icon.png" alt="Omni" width="64" valign="middle" /></a> Omni
-</h1>
+<p align="center">
+  <img src="resources/build/icon.png" width="96" alt="Omni" />
+</p>
+
+<h1 align="center">Omni</h1>
 
 <p align="center">
-  <a href="https://github.com/sincalaway/omni"><img src="https://img.shields.io/github/stars/sincalaway/omni?style=flat&amp;label=%E2%98%85&amp;color=08C" alt="GitHub stars" /></a>
-  <a href="https://github.com/sincalaway/omni/releases"><img src="docs/assets/readme-downloads.svg" alt="Total downloads across all releases" /></a>
-  <img src="https://img.shields.io/badge/license-MIT-08C?style=flat" alt="License: MIT" />
-  <a href="https://discord.gg/fzjDKHxv8Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Join the Omni Discord" /></a>
-  <a href="https://x.com/omni_build"><img src="https://img.shields.io/badge/X-000000?logo=x&logoColor=white" alt="Follow Omni on X" /></a>
-  <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-4493F8?style=flat-square" alt="Supported platforms: macOS, Windows, and Linux" />
+  开源的跨平台并行 Agent 开发 IDE。让多个编码 Agent 在隔离工作区中并行工作，在一个界面里完成编排、终端操作、代码审查和远程协作。
 </p>
 
 <p align="center">
-  <sub><a href="docs/readme/README.zh-CN.md">中文</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.ko.md">한국어</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.pt.md">Português</a> · <a href="docs/readme/README.tr.md">Türkçe</a> · <a href="docs/readme/README.ru.md">Русский</a></sub>
-</p>
-
-<h2 align="center">Bots inside your agent IDE.</h2>
-
-<p align="center">
-  Open source. Bring your own everything: your Claude Code or Codex, your local or remote machines, your tools. Ask from Slack or your phone. When it needs you, it's one tab away.
-</p>
-
-<h3 align="center"><a href="https://omni.dev/download"><ins>Download Omni</ins></a> &nbsp;·&nbsp; <a href="https://omni.dev/bots"><ins>Explore bots →</ins></a></h3>
-
-<p align="center">
-  <img src="docs/assets/readme-hero.jpg" alt="Omni desktop app with a coordinator agent running worker agents in parallel workspaces, and the Omni mobile app in the corner" width="960" />
-</p>
-
-## Features
-
-<table>
-<tr>
-<td width="50%" valign="middle">
-
-### Omni Bots
-
-Ask a bot in Slack, Linear, or GitHub to fix a bug, and come back to a tested pull request. It runs on your own Claude Code or Codex. Open its work in Omni to review it or step in.
-
-[Overview](https://omni.dev/bots) · [Security](https://omni.dev/docs/bots/security) · [Docs →](https://omni.dev/docs/bots)
-
-</td>
-<td width="50%">
-  <a href="https://omni.dev/bots"><picture><source srcset="docs/assets/readme-features/bots.webp" type="image/webp"><img src="docs/assets/readme-features/bots.poster.jpg" alt="A bot in Omni that fixed a checkout bug with two workers, linked the pull request, and is waiting on a question under Needs you" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Chat or Terminal
-
-Run any agent in Chat UI or as the raw CLI, and move a conversation between the two without losing context.
-
-[Docs →](https://omni.dev/docs/agents/native-chat)
-
-</td>
-<td width="50%">
-  <a href="https://omni.dev/docs/agents/native-chat"><picture><source srcset="docs/assets/readme-features/chat-or-terminal.webp" type="image/webp"><img src="docs/assets/readme-features/chat-or-terminal.poster.jpg" alt="The same agent conversation in Chat UI and in the terminal, side by side" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Orchestrate Agents
-
-Hand a big task to one agent. It splits the work, starts worker agents in their own workspaces, and brings their results back to you.
-
-[Docs →](https://omni.dev/docs/cli/orchestration)
-
-</td>
-<td width="50%">
-  <a href="https://omni.dev/docs/cli/orchestration"><picture><source srcset="docs/assets/readme-features/orchestration.webp" type="image/webp"><img src="docs/assets/readme-features/orchestration.poster.jpg" alt="A coordinator agent splitting a task between two worker agents and reporting their results" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Run Anywhere
-
-Pair a Remote Omni Server, work on any SSH host, or give a worktree its own cloud VM. Your agents keep running when your laptop sleeps.
-
-[Docs →](https://omni.dev/docs/ways-to-run)
-
-</td>
-<td width="50%">
-  <a href="https://omni.dev/docs/ways-to-run"><picture><source srcset="docs/assets/readme-features/remote.webp" type="image/webp"><img src="docs/assets/readme-features/remote.poster.jpg" alt="Choosing which machine a new worktree runs on, from this computer to an SSH host or a per-workspace environment" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Mobile App
-
-Pair Omni with the mobile app to get pinged when an agent needs you, reply in chat, and keep work moving on any of your machines when you are away from your desk.
-
-[iOS App Store](https://apps.apple.com/us/app/omni-ide/id6766130217) · [Google Play](https://play.google.com/store/apps/details?id=dev.omni.app) · [Android APK](https://omni.dev/download/android) · [Docs →](https://omni.dev/docs/mobile)
-
-</td>
-<td width="50%">
-  <a href="https://omni.dev/docs/mobile"><picture><source srcset="docs/assets/readme-features/mobile-companion.webp" type="image/webp"><img src="docs/assets/readme-features/mobile-companion.poster.jpg" alt="The Omni mobile app getting a notification that Claude needs input, opening the session, and replying so the agent opens the PR" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Review AI Output
-
-Review diffs, leave notes on exact changed lines, and send focused feedback back to an agent.
-
-[Docs →](https://omni.dev/docs/review/annotate-ai-diff)
-
-</td>
-<td width="50%">
-  <a href="https://omni.dev/docs/review/annotate-ai-diff"><picture><source srcset="docs/assets/readme-features/annotate-ai-diffs.webp" type="image/webp"><img src="docs/assets/readme-features/annotate-ai-diffs.poster.jpg" alt="A note on a changed diff line sent back to the agent" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Git Integration
-
-Draft commit messages and pull requests from the diff, then send failing checks or PR review comments back to an agent to fix.
-
-[Docs →](https://omni.dev/docs/review/commit-push)
-
-</td>
-<td width="50%">
-  <a href="https://omni.dev/docs/review/commit-push"><picture><source srcset="docs/assets/readme-features/git-integration.webp" type="image/webp"><img src="docs/assets/readme-features/git-integration.poster.jpg" alt="Drafting a commit and pull request, then sending a review comment back to the agent" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Parallel Worktrees
-
-Quickly split tasks into isolated environments, so multiple agents can work side by side without interfering with each other.
-
-[Docs →](https://omni.dev/docs/model/worktrees)
-
-</td>
-<td width="50%">
-  <a href="https://omni.dev/docs/model/worktrees"><picture><source srcset="docs/assets/readme-features/parallel-worktrees.webp" type="image/webp"><img src="docs/assets/readme-features/parallel-worktrees.poster.jpg" alt="Creating a new worktree with its own agent next to other running worktrees" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Design Mode
-
-Click any element in Omni's browser to copy its HTML, styles, and selector, then paste it into your agent's chat.
-
-[Docs →](https://omni.dev/docs/browser/design-mode)
-
-</td>
-<td width="50%">
-  <a href="https://omni.dev/docs/browser/design-mode"><picture><source srcset="docs/assets/readme-features/design-mode.webp" type="image/webp"><img src="docs/assets/readme-features/design-mode.poster.jpg" alt="Picking a button in Omni's browser and sending it to the agent's chat" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### GitHub &amp; Linear, Native
-
-See your GitHub and Linear tasks in one place, and start a workspace for each when you're ready to build.
-
-[Docs →](https://omni.dev/docs/review/linear)
-
-</td>
-<td width="50%">
-  <a href="https://omni.dev/docs/review/linear"><picture><source srcset="docs/assets/readme-features/github-linear-tasks.webp" type="image/webp"><img src="docs/assets/readme-features/github-linear-tasks.poster.jpg" alt="GitHub and Linear issues in Omni, with a workspace started from a Linear issue" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Omni CLI
-
-Anything you can do in Omni, your agents can do too: create worktrees, start workers, drive the browser and desktop apps, and schedule automations, all from the command line.
-
-[Docs →](https://omni.dev/docs/cli/overview)
-
-</td>
-<td width="50%">
-  <a href="https://omni.dev/docs/cli/overview"><picture><source srcset="docs/assets/readme-features/omni-cli.webp" type="image/webp"><img src="docs/assets/readme-features/omni-cli.poster.jpg" alt="An agent running omni worktree create to start a worker in a new worktree" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Plugins
-
-Themes, editors, languages, and panels from the community, installed in a click.
-
-[Browse plugins →](https://omni.dev/plugins)
-
-</td>
-<td width="50%">
-  <a href="https://omni.dev/plugins"><picture><source srcset="docs/assets/readme-features/plugins.webp" type="image/webp"><img src="docs/assets/readme-features/plugins.poster.jpg" alt="Installing the Omni Midnight theme from the plugin catalog" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Split Anything
-
-Put agents, terminals, browsers, and diffs side by side in split panes shaped to the task.
-
-[Docs →](https://omni.dev/docs/model/tabs-panes-splits)
-
-</td>
-<td width="50%">
-  <a href="https://omni.dev/docs/model/tabs-panes-splits"><picture><source srcset="docs/assets/readme-features/split-anything.webp" type="image/webp"><img src="docs/assets/readme-features/split-anything.poster.jpg" alt="Dragging tabs into split panes with an agent, browser, terminal, and diff" width="100%" /></picture></a>
-</td>
-</tr>
-</table>
-
-**Also in the box:**
-
-- **[Bot Schedules &amp; Triggers](https://omni.dev/docs/bots#put-it-on-a-schedule)**: run a bot every weekday at 9, or when a pull request opens, a check fails, or a webhook fires.
-- **[Bot Memory in Markdown](https://omni.dev/docs/bots/security#what-you-can-review)**: a bot's soul and memory are plain Markdown files (`SOUL.md`, `MEMORY.md`) you can read and edit.
-- **[Drag Files to Agents](https://omni.dev/docs/editing/file-explorer)**: drag files from the explorer, or images from your desktop, straight into an agent's prompt.
-- **[Jump Anywhere](https://omni.dev/docs/model/quick-open)**: one shortcut jumps to any workspace or tab across every repo and host.
-- **[Rich Previews](https://omni.dev/docs/editing/viewers)**: open images, PDFs, and Markdown right in the workspace, next to the agent that made them.
-- **[Mobile Emulator](https://omni.dev/docs/cli/overview#mobile-emulator)**: run an iOS Simulator or Android emulator beside your agent, and let it tap, type, and check its own work.
-- **[Dictation](https://omni.dev/docs/settings#voice)**: press a shortcut and talk. Omni types what you say into the agent's prompt or terminal.
-- **[Usage &amp; Accounts](https://omni.dev/docs/agents/usage-tracking)**: see how much of your agent limits you've used and when they reset, and switch accounts without logging out.
-- **[Automations](https://omni.dev/docs/cli/automations)**: schedule prompts to run on any repo: nightly dependency bumps, weekly triage, flaky-test sweeps.
-- **[Computer Use](https://omni.dev/docs/cli/computer-use)**: when there's no CLI or API, agents can see and drive desktop apps and external browsers.
-- **And many, many more**: we ship daily, so this list is perpetually behind. The [changelog](https://github.com/sincalaway/omni/releases) is the real feature list.
-
----
-
-## Supported Agents
-
-Works with **any CLI agent** — if it runs in a terminal, it runs in Omni.
-
-<p>
-  <a href="https://docs.anthropic.com/claude/docs/claude-code"><kbd><img src="docs/assets/claude-logo.svg" alt="Claude Code logo" width="16" valign="middle" /> Claude Code</kbd></a> &nbsp;
-  <a href="https://github.com/openai/codex"><kbd><img src="https://www.google.com/s2/favicons?domain=openai.com&sz=64" alt="Codex logo" width="16" valign="middle" /> Codex</kbd></a> &nbsp;
-  <a href="https://x.ai/cli"><kbd><img src="https://www.google.com/s2/favicons?domain=x.ai&sz=64" alt="Grok logo" width="16" valign="middle" /> Grok</kbd></a> &nbsp;
-  <a href="https://cursor.com/cli"><kbd><img src="https://www.google.com/s2/favicons?domain=cursor.com&sz=64" alt="Cursor logo" width="16" valign="middle" /> Cursor</kbd></a> &nbsp;
-  <a href="https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli"><kbd><img src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="GitHub Copilot logo" width="16" valign="middle" /> GitHub Copilot</kbd></a> &nbsp;
-  <a href="https://dev.meta.ai/docs/muse-code"><kbd><img src="src/shared/agent-icons/muse.png" alt="Muse logo" width="16" valign="middle" /> Muse</kbd></a> &nbsp;
-  <a href="https://deepseek-harness.github.io/deepseek-harness/"><kbd><img src="src/shared/agent-icons/dsh.png" alt="DeepSeek Harness logo" width="16" valign="middle" /> DeepSeek Harness</kbd></a> &nbsp;
-  <a href="https://zcode.z.ai/en/docs"><kbd><img src="src/shared/agent-icons/zcode.png" alt="ZCode logo" width="16" valign="middle" /> ZCode</kbd></a> &nbsp;
-  <a href="https://opencode.ai/docs/cli/"><kbd><img src="https://www.google.com/s2/favicons?domain=opencode.ai&sz=64" alt="OpenCode logo" width="16" valign="middle" /> OpenCode</kbd></a> &nbsp;
-  <a href="https://mimo.xiaomi.com/coder"><kbd><img src="https://www.google.com/s2/favicons?domain=mimo.xiaomi.com&sz=64" alt="MiMo Code logo" width="16" valign="middle" /> MiMo Code</kbd></a> &nbsp;
-  <a href="https://ampcode.com/manual#install"><kbd><img src="https://www.google.com/s2/favicons?domain=ampcode.com&sz=64" alt="Amp logo" width="16" valign="middle" /> Amp</kbd></a> &nbsp;
-  <a href="https://openclaude.gitlawb.com/"><kbd><img src="resources/openclaude-logo.png" alt="OpenClaude logo" width="16" valign="middle" /> OpenClaude</kbd></a> &nbsp;
-  <a href="https://antigravity.google/docs/cli-overview"><kbd><img src="https://www.google.com/s2/favicons?domain=antigravity.google&sz=64" alt="Antigravity logo" width="16" valign="middle" /> Antigravity</kbd></a> &nbsp;
-  <a href="https://pi.dev"><kbd><img src="https://pi.dev/favicon.svg" alt="Pi logo" width="16" valign="middle" /> Pi</kbd></a> &nbsp;
-  <a href="https://omp.sh"><kbd><img src="https://omp.sh/favicon.svg" alt="oh-my-pi logo" width="16" valign="middle" /> oh-my-pi</kbd></a> &nbsp;
-  <a href="https://hermes-agent.nousresearch.com/docs/"><kbd><img src="https://www.google.com/s2/favicons?domain=nousresearch.com&sz=64" alt="Hermes Agent logo" width="16" valign="middle" /> Hermes Agent</kbd></a> &nbsp;
-  <a href="https://devin.ai/cli"><kbd><img src="https://www.google.com/s2/favicons?domain=devin.ai&sz=64" alt="Devin logo" width="16" valign="middle" /> Devin</kbd></a> &nbsp;
-  <a href="https://goose-docs.ai/docs/quickstart/"><kbd><img src="https://www.google.com/s2/favicons?domain=goose-docs.ai&sz=64" alt="Goose logo" width="16" valign="middle" /> Goose</kbd></a> &nbsp;
-  <a href="https://docs.augmentcode.com/cli/overview"><kbd><img src="https://www.google.com/s2/favicons?domain=augmentcode.com&sz=64" alt="Auggie logo" width="16" valign="middle" /> Auggie</kbd></a> &nbsp;
-  <a href="https://github.com/autohandai/code-cli"><kbd><img src="https://www.google.com/s2/favicons?domain=autohand.ai&sz=64" alt="Autohand Code logo" width="16" valign="middle" /> Autohand Code</kbd></a> &nbsp;
-  <a href="https://github.com/charmbracelet/crush"><kbd><img src="https://www.google.com/s2/favicons?domain=charm.sh&sz=64" alt="Charm logo" width="16" valign="middle" /> Charm</kbd></a> &nbsp;
-  <a href="https://docs.cline.bot/cline-cli/overview"><kbd><img src="https://www.google.com/s2/favicons?domain=cline.bot&sz=64" alt="Cline logo" width="16" valign="middle" /> Cline</kbd></a> &nbsp;
-  <a href="https://www.codebuddy.ai/cli"><kbd><img src="https://www.google.com/s2/favicons?domain=codebuddy.ai&sz=64" alt="CodeBuddy logo" width="16" valign="middle" /> CodeBuddy</kbd></a> &nbsp;
-  <a href="https://www.codebuff.com/docs/help/quick-start"><kbd><img src="https://www.google.com/s2/favicons?domain=codebuff.com&sz=64" alt="Codebuff logo" width="16" valign="middle" /> Codebuff</kbd></a> &nbsp;
-  <a href="https://freebuff.com"><kbd><img src="src/shared/agent-icons/freebuff.png" alt="Freebuff logo" width="16" valign="middle" /> Freebuff</kbd></a> &nbsp;
-  <a href="https://commandcode.ai/docs/quickstart"><kbd><img src="https://www.google.com/s2/favicons?domain=commandcode.ai&sz=64" alt="Command Code logo" width="16" valign="middle" /> Command Code</kbd></a> &nbsp;
-  <a href="https://docs.continue.dev/cli/quickstart"><kbd><img src="https://www.google.com/s2/favicons?domain=continue.dev&sz=64" alt="Continue logo" width="16" valign="middle" /> Continue</kbd></a> &nbsp;
-  <a href="https://docs.factory.ai/cli/getting-started/quickstart"><kbd><img src="docs/assets/droid-logo.svg" alt="Droid logo" width="16" valign="middle" /> Droid</kbd></a> &nbsp;
-  <a href="https://kilo.ai/docs/cli"><kbd><img src="https://raw.githubusercontent.com/Kilo-Org/kilocode/main/packages/kilo-vscode/assets/icons/kilo-light.svg" alt="Kilocode logo" width="16" valign="middle" /> Kilocode</kbd></a> &nbsp;
-  <a href="https://www.kimi.com/code/docs/en/kimi-code-cli/getting-started.html"><kbd><img src="https://www.google.com/s2/favicons?domain=moonshot.cn&sz=64" alt="Kimi logo" width="16" valign="middle" /> Kimi</kbd></a> &nbsp;
-  <a href="https://kiro.dev/docs/cli/"><kbd><img src="https://www.google.com/s2/favicons?domain=kiro.dev&sz=64" alt="Kiro logo" width="16" valign="middle" /> Kiro</kbd></a> &nbsp;
-  <a href="https://github.com/mistralai/mistral-vibe"><kbd><img src="https://www.google.com/s2/favicons?domain=mistral.ai&sz=64" alt="Mistral Vibe logo" width="16" valign="middle" /> Mistral Vibe</kbd></a> &nbsp;
-  <a href="https://github.com/QwenLM/qwen-code"><kbd><img src="https://www.google.com/s2/favicons?domain=qwenlm.github.io&sz=64" alt="Qwen Code logo" width="16" valign="middle" /> Qwen Code</kbd></a> &nbsp;
-  <a href="https://support.atlassian.com/rovo/docs/install-and-run-rovo-dev-cli-on-your-device/"><kbd><img src="https://www.google.com/s2/favicons?domain=atlassian.com&sz=64" alt="Rovo Dev logo" width="16" valign="middle" /> Rovo Dev</kbd></a> &nbsp;
-  <kbd>+ any CLI agent</kbd>
+  <a href="https://github.com/sincalaway/omni">GitHub</a> ·
+  <a href="https://github.com/sincalaway/omni/releases">Releases</a> ·
+  <a href=".github/CONTRIBUTING.md">参与贡献</a> ·
+  <a href="LICENSE">MIT License</a>
 </p>
 
 ---
 
-## Install
+## 项目能做什么
 
-### Desktop — macOS, Windows, Linux
+Omni 不是单一聊天工具，而是一套围绕编码 Agent 构建的开发工作台：
 
-- **[Download from omni.dev](https://omni.dev/download)**
-- Or grab a build directly: [macOS Apple Silicon](https://github.com/sincalaway/omni/releases/latest/download/omni-macos-arm64.dmg) · [macOS Intel](https://github.com/sincalaway/omni/releases/latest/download/omni-macos-x64.dmg) · [Windows (.exe)](https://github.com/sincalaway/omni/releases/latest/download/omni-windows-setup.exe) · [Linux AppImage](https://github.com/sincalaway/omni/releases/latest/download/omni-linux.AppImage) · [All builds](https://github.com/sincalaway/omni/releases/latest)
+- **多 Agent 并行编排**：将复杂任务交给协调 Agent，由它拆分工作、启动多个 Worker，并在独立工作区中汇总结果。
+- **聊天与终端无缝切换**：在图形化 Chat UI 与原始 CLI 终端之间继续同一个 Agent 会话。
+- **隔离工作区**：使用 Git worktree 或普通文件夹工作区并行运行任务，减少不同 Agent 之间的文件冲突。
+- **远程与跨主机执行**：在本机、SSH 主机、Remote Omni Server 或云 VM 上运行工作区。
+- **代码审查与 Git 工作流**：查看差异、在具体代码行添加评论、生成提交与 PR 描述，并把 CI 失败或 review 意见交回 Agent 处理。
+- **GitHub / Linear / Bot 集成**：从任务创建开发工作区，并通过 Slack、GitHub 等入口与 Agent 协作。
+- **浏览器与计算机操作**：内置浏览器、Design Mode、浏览器自动化和桌面应用操作能力。
+- **CLI 与自动化**：通过 `omni` 命令创建工作区、启动 Agent、驱动浏览器、管理插件、执行定时任务和 webhook 自动化。
+- **插件与 Skills**：扩展主题、编辑器、语言支持、面板和可复用技能。
+- **移动端 Companion**：在 iOS / Android 上监控 worktree、查看终端输出、接收通知并发送后续指令。
+- **只读 Python Agent**：使用 Qoder Agent SDK 分析本地项目，禁止修改文件或执行命令，并阻止读取凭证和敏感目录。
 
-_Or via a package manager:_
+## 项目组成
 
-```bash
-# macOS (Homebrew)
-# Always use the full name; bare `omni` is an unrelated Plotly cask.
-brew install --cask sincalaway/omni/omni
-# Upgrade an existing install
-brew upgrade --cask sincalaway/omni/omni
-# Release candidates (conflicts with the stable cask; uninstall it first)
-brew install --cask sincalaway/omni/omni@rc
+| 组件         | 说明                                        | 主要入口                             |
+| ------------ | ------------------------------------------- | ------------------------------------ |
+| 桌面端       | Electron 主进程、React 渲染器和本地运行时   | `src/main/index.ts`、`src/renderer/` |
+| CLI          | 供人和 Agent 使用的命令行接口               | `src/cli/index.ts`、`src/cli/specs/` |
+| 移动端       | Expo / React Native Companion 应用          | `mobile/index.js`、`mobile/app/`     |
+| Python Agent | 只读项目分析工具，可打包为 Windows 安装程序 | `agent.py`、`build.py`               |
+| 原生与共享包 | Windows 原生模块、进程隔离和共享运行时      | `native/`、`src/packages/`           |
 
-# Arch Linux (AUR) — or stably-omni-git to build from source
-yay -S stably-omni-bin
+## 支持的编码 Agent
+
+Omni 面向 CLI Agent 设计，可接入本机已安装并完成认证的 Agent，包括 Claude Code、Codex、Cursor、OpenCode、Qwen Code、Pi 等。具体模型、账号和工具权限取决于对应 Agent 的配置。
+
+## 技术栈
+
+- **桌面端**：Electron、React、TypeScript、Vite、Tailwind CSS
+- **CLI / 后端运行时**：Node.js 24、TypeScript、WebSocket、SSH
+- **移动端**：Expo、React Native、React Native WebView
+- **Python Agent**：Python 3.12、Qoder Agent SDK、PyInstaller、Inno Setup
+- **工程化**：pnpm workspace、Vitest、Playwright、GitHub Actions
+
+## 目录结构
+
+```text
+.
+├── src/
+│   ├── main/          # Electron 主进程、Agent、工作区、Git、远程运行时
+│   ├── preload/       # Electron 预加载与 IPC 边界
+│   ├── renderer/      # React 桌面界面
+│   ├── cli/           # omni 命令实现与命令规范
+│   ├── shared/        # 跨进程共享类型与逻辑
+│   └── packages/      # 进程隔离等 workspace 包
+├── native/            # 平台原生模块
+├── mobile/            # 独立 lockfile 的 Expo / React Native 应用
+├── config/            # 构建、测试、发布和静态检查配置
+├── .github/workflows/ # CI、构建与发布工作流
+├── agent.py           # 只读 Python Agent
+├── build.py           # Python Agent EXE / 安装包构建
+└── resources/         # 图标与静态资源
 ```
 
-### Mobile App — iOS, Android
+## 本地开发
 
-Pair with your desktop app to monitor and steer your agents from your phone.
+### 环境要求
 
-- **iOS:** [Download on the App Store](https://apps.apple.com/us/app/omni-ide/id6766130217)
-- **Android:** [Google Play](https://play.google.com/store/apps/details?id=dev.omni.app) · [Download APK](https://omni.dev/download/android) · [Install guide](https://omni.dev/docs/android-apk)
+- Node.js **24**
+- pnpm **12.18.0**（由 `package.json` 的 `packageManager` 固定）
+- Bun **1.4.4**（由 `config/.bun-version` 固定）
+- Python 3 和 C++ 编译工具链，用于 `node-pty` 等原生模块
+- 开发移动端时：Xcode 或 Android Studio，以及 Expo Go / Development Client
 
----
+各平台的详细依赖见 [docs/development.md](docs/development.md)。
 
-## Community &amp; Support
+### 安装并启动桌面端
 
-- **Discord:** Join the community on **[Discord](https://discord.gg/fzjDKHxv8Q)**.
-- **Twitter / X:** Follow **[@omni_build](https://x.com/omni_build)** for updates and announcements.
-- **WeChat:** Scan to join an Omni community WeChat group.
+```bash
+git clone https://github.com/sincalaway/omni.git
+cd omni
 
-  <img src="docs/assets/wechat-qr.jpg" alt="WeChat QR code for the Omni community" width="160" />
+corepack enable
+pnpm install
+pnpm -C mobile install --frozen-lockfile
 
-- **Feedback &amp; Ideas:** We ship fast. Missing something? [Request a new feature](https://github.com/sincalaway/omni/issues).
-- **Privacy:** See the [privacy &amp; telemetry docs](https://omni.dev/docs/telemetry) for what anonymous usage data Omni collects and how to opt out.
-- **Show Support:** [Star](https://github.com/sincalaway/omni) this repo to follow along with our daily ships.
+pnpm dev
+```
 
----
+`pnpm dev` 会构建 workspace 包、准备 Electron 原生运行时并启动桌面应用。只开发 Web 渲染器时可以使用：
 
-## Developing
+```bash
+pnpm dev:web
+```
 
-Want to contribute or run locally? See our [CONTRIBUTING.md](.github/CONTRIBUTING.md) guide.
+### 常用命令
 
-<a href="https://github.com/sincalaway/omni/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=sincalaway/omni&max=500&columns=30" alt="Omni contributors" />
-</a>
+| 命令                 | 用途                                         |
+| -------------------- | -------------------------------------------- |
+| `pnpm build:cli`     | 构建 `omni` CLI                              |
+| `pnpm build:desktop` | 类型检查并构建桌面端资源                     |
+| `pnpm build`         | 构建桌面端与原生模块                         |
+| `pnpm build:win`     | 构建 Windows 安装包                          |
+| `pnpm build:mac`     | 构建 macOS 安装包                            |
+| `pnpm build:linux`   | 构建 Linux 安装包                            |
+| `pnpm typecheck`     | 运行 TypeScript 类型检查                     |
+| `pnpm test`          | 运行 Vitest 测试                             |
+| `pnpm test:e2e`      | 运行 Playwright Electron E2E 测试            |
+| `pnpm check:changed` | 运行当前变更对应的格式、lint、类型和测试门禁 |
 
-<p align="center">
-  <img src="docs/assets/star-history.png" alt="GitHub star history chart for sincalaway/omni" width="880" />
-</p>
+> Linux 原生构建和打包需要 Docker；跨架构发布构建前先运行 `pnpm install:release`。
 
-## Signed Builds
+## 移动端开发
 
-Windows code signing sponsored/provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+移动端拥有独立的 `pnpm-lock.yaml`。先启动桌面端，让 Mobile RPC 服务监听 `6768` 端口，再启动 Metro：
+
+```bash
+pnpm -C mobile start
+```
+
+构建或运行原生应用：
+
+```bash
+pnpm -C mobile android
+pnpm -C mobile ios
+```
+
+在桌面端 `Settings > Mobile` 中扫码配对。物理设备与桌面端需要处于同一局域网；Android 模拟器使用 `ws://10.0.2.2:6768`。完整说明见 [mobile/README.md](mobile/README.md)。
+
+## Python Agent
+
+Python Agent 用于对本地代码做只读分析，例如梳理架构、定位实现、总结潜在问题。它只允许 `Read`、`Glob`、`Grep`，不能写文件或执行 shell 命令，并会拒绝访问 `.env`、凭证文件、`.git`、`.ssh`、依赖目录等敏感路径。
+
+### 运行
+
+1. 复制 `.env.example` 为 `.env`，设置 `QODER_PERSONAL_ACCESS_TOKEN`。
+2. 创建虚拟环境并安装依赖：
+
+```bash
+python -m venv .venv
+
+# macOS / Linux
+source .venv/bin/activate
+
+# Windows PowerShell
+# .venv\Scripts\Activate.ps1
+
+python -m pip install -r requirements.txt
+```
+
+3. 执行分析任务：
+
+```bash
+python agent.py "分析这个项目的架构，并引用具体文件路径" --cwd . --max-turns 12
+```
+
+可用 `--model <model-id>` 指定模型，`--max-turns` 的可选范围为 1–50。
+
+### 构建 Windows 安装包
+
+在已激活的虚拟环境中安装构建依赖，并确保 `ISCC.exe` 位于 `.tools/InnoSetup` 或 `PATH`：
+
+```bash
+python -m pip install -r requirements-build.txt -r requirements.txt
+python build.py
+```
+
+产物：
+
+- `dist/OMNI-Agent/OMNI-Agent.exe`
+- `installer/OMNI-Agent-Setup-1.0.0.exe`
+
+也可以通过 GitHub Actions 构建并发布：
+
+- [构建工作流](https://github.com/sincalaway/omni/actions/workflows/build-python-agent-installer.yml)
+- [Python Agent 1.0.0 Release](https://github.com/sincalaway/omni/releases/tag/omni-agent-v1.0.0)
+
+## 文档与反馈
+
+- [贡献指南](.github/CONTRIBUTING.md)
+- [开发环境指南](docs/development.md)
+- [移动端开发指南](mobile/README.md)
+- [问题反馈](https://github.com/sincalaway/omni/issues)
+- [全部版本](https://github.com/sincalaway/omni/releases)
 
 ## License
 
-Omni is free and open source under the [MIT License](LICENSE).
+Omni 基于 [MIT License](LICENSE) 开源。
